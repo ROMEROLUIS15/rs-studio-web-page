@@ -58,16 +58,16 @@ const Footer = () => {
           <div className="text-center md:text-right">
             <h4 className="font-semibold mb-4">Contacto</h4>
             <div className="space-y-2 text-background/80">
-              <p>Calle de la Belleza, 123</p>
-              <p>28001 Madrid, España</p>
-              <p>+34 123 456 789</p>
-              <p>contacto@rsstudios.com</p>
+              <p>Calle 21 con Av 3 Independencia</p>
+              <p>C.C. Galerías de Antaño, Local 19</p>
+              <p>+58 4247093000</p>
+              <p>rsstuido.ve@gmail.com</p>
             </div>
             
             {/* Social Links */}
             <div className="flex justify-center md:justify-end gap-4 mt-6">
               <a 
-                href="https://instagram.com/rs_studios" 
+                href="https://instagram.com/rsstudio.ve" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-background/10 hover:bg-background/20 transition-colors"
@@ -75,7 +75,7 @@ const Footer = () => {
                 <Instagram className="w-5 h-5" />
               </a>
               <a 
-                href="https://wa.me/34123456789" 
+                href="https://wa.me/584247093000" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-background/10 hover:bg-background/20 transition-colors"
@@ -83,7 +83,7 @@ const Footer = () => {
                 <MessageCircle className="w-5 h-5" />
               </a>
               <a 
-                href="mailto:contacto@rsstudios.com"
+                href="mailto:rsstuido.ve@gmail.com"
                 className="p-2 rounded-full bg-background/10 hover:bg-background/20 transition-colors"
               >
                 <Mail className="w-5 h-5" />

@@ -8,24 +8,24 @@ const Contact = () => {
       icon: Instagram,
       title: "Instagram",
       description: "Síguenos para ver nuestros últimos trabajos",
-      action: "@rs_studios",
-      link: "https://instagram.com/rs_studios",
+      action: "@rsstudio.ve",
+      link: "https://instagram.com/rsstudio.ve",
       color: "from-pink-500 to-purple-600"
     },
     {
       icon: MessageCircle,
       title: "WhatsApp",
       description: "Agenda tu cita por WhatsApp",
-      action: "+34 123 456 789",
-      link: "https://wa.me/34123456789?text=Hola, me gustaría agendar una cita",
+      action: "+58 4247093000",
+      link: "https://wa.me/584247093000?text=Hola, me gustaría agendar una cita",
       color: "from-green-500 to-green-600"
     },
     {
       icon: Mail,
       title: "Email",
       description: "Escríbenos para más información",
-      action: "contacto@rsstudios.com",
-      link: "mailto:contacto@rsstudios.com",
+      action: "rsstuido.ve@gmail.com",
+      link: "mailto:rsstuido.ve@gmail.com",
       color: "from-blue-500 to-blue-600"
     }
   ];
@@ -34,7 +34,7 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Dirección",
-      info: "Calle de la Belleza, 123\n28001 Madrid, España"
+      info: "Calle 21 con Av 3 Independencia\nC.C. Galerías de Antaño, Local 19"
     },
     {
       icon: Clock,
@@ -44,7 +44,7 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Teléfono",
-      info: "+34 123 456 789"
+      info: "+58 4247093000"
     }
   ];
 
@@ -143,7 +143,7 @@ const Contact = () => {
                   Mapa interactivo próximamente
                 </p>
                 <Button 
-                  onClick={() => window.open('https://maps.google.com/?q=Calle+de+la+Belleza+123+Madrid', '_blank')}
+                  onClick={() => window.open('https://maps.google.com/?q=Calle+21+con+Av+3+Independencia+CC+Galerias+de+Antaño+Local+19', '_blank')}
                   variant="outline"
                   className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                 >
@@ -165,13 +165,13 @@ const Contact = () => {
               a elegir el tratamiento perfecto para ti.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://wa.me/34123456789?text=Tengo una pregunta sobre los servicios" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/584247093000?text=Tengo una pregunta sobre los servicios" target="_blank" rel="noopener noreferrer">
                 <Button className="btn-beauty">
                   <MessageCircle className="w-4 h-4 mr-2" />
                   Preguntar por WhatsApp
                 </Button>
               </a>
-              <a href="mailto:contacto@rsstudios.com">
+              <a href="mailto:rsstuido.ve@gmail.com">
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                   <Mail className="w-4 h-4 mr-2" />
                   Enviar Email

@@ -58,7 +58,7 @@ const Hero = () => {
           {/* Social Links */}
           <div className="flex justify-center gap-6">
             <a 
-              href="https://instagram.com/rs_studios" 
+              href="https://instagram.com/rsstudio.ve" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 hover:scale-110"
@@ -66,7 +66,7 @@ const Hero = () => {
               <Instagram className="w-6 h-6 text-primary" />
             </a>
             <a 
-              href="https://wa.me/1234567890" 
+              href="https://wa.me/584247093000" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 hover:scale-110"
@@ -74,7 +74,7 @@ const Hero = () => {
               <MessageCircle className="w-6 h-6 text-primary" />
             </a>
             <a 
-              href="mailto:contacto@rsstudios.com"
+              href="mailto:rsstuido.ve@gmail.com"
               className="p-3 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 hover:scale-110"
             >
               <Mail className="w-6 h-6 text-primary" />
