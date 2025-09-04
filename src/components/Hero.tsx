@@ -12,27 +12,12 @@ const Hero = () => {
       <div className="container-beauty">
         <div className="text-center fade-in">
           {/* Logo */}
-          <div className="mb-8 relative">
-            <div className="relative mx-auto w-64 h-64 rounded-full bg-gradient-to-br from-white/30 via-pink-soft/40 to-accent/30 backdrop-blur-sm p-6 shadow-2xl">
-              {/* Gradient overlay for seamless integration */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-transparent via-white/10 to-pink-medium/20"></div>
-              
-              {/* Logo with soft edges */}
-              <img 
-                src="/lovable-uploads/007a4d32-a475-48e1-9871-4470f129c7f9.png" 
-                alt="R.S Studio's Logo" 
-                className="relative w-full h-full object-contain drop-shadow-lg float mix-blend-multiply"
-                style={{
-                  filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.1))',
-                }}
-              />
-              
-              {/* Soft glow effect */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 via-transparent to-pink-medium/20 blur-xl"></div>
-            </div>
-            
-            {/* Ambient background glow */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-radial from-primary/20 via-pink-soft/10 to-transparent rounded-full blur-3xl -z-10"></div>
+          <div className="mb-8">
+            <img 
+              src="/lovable-uploads/007a4d32-a475-48e1-9871-4470f129c7f9.png" 
+              alt="R.S Studio's Logo" 
+              className="mx-auto w-64 h-64 object-cover rounded-full float shadow-lg"
+            />
           </div>
           
           {/* Main Title */}
