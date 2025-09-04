@@ -2,41 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* R.S Studio's Design System - Elegant Beauty Aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {
   :root {
+    /* Base colors - Soft and elegant */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 340 15% 25%;
 
+    /* Card and surface colors */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 340 15% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 340 15% 25%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Elegant rose gold */
+    --primary: 25 45% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 25 35% 85%;
+    --primary-dark: 25 55% 45%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Soft pink */
+    --secondary: 340 25% 95%;
+    --secondary-foreground: 340 35% 35%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Accent - Warm pink */
+    --accent: 330 35% 88%;
+    --accent-foreground: 340 45% 25%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Beauty pink variants */
+    --pink-soft: 340 45% 92%;
+    --pink-medium: 340 35% 75%;
+    --pink-deep: 340 45% 55%;
+
+    /* Muted colors */
+    --muted: 340 15% 96%;
+    --muted-foreground: 340 10% 45%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 340 15% 90%;
+    --input: 340 15% 95%;
+    --ring: 25 45% 65%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--pink-soft)), hsl(var(--accent)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--background)), hsl(var(--pink-soft)));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(var(--pink-medium) / 0.15);
+    --shadow-elegant: 0 8px 30px -4px hsl(var(--primary) / 0.2);
+    --shadow-deep: 0 12px 40px -8px hsl(var(--pink-deep) / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -91,6 +119,45 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Dark mode colors - soft and elegant */
+    --background: 340 15% 8%;
+    --foreground: 340 15% 95%;
+
+    --card: 340 15% 10%;
+    --card-foreground: 340 15% 95%;
+
+    --popover: 340 15% 10%;
+    --popover-foreground: 340 15% 95%;
+
+    --primary: 25 45% 75%;
+    --primary-foreground: 340 15% 15%;
+    --primary-light: 25 35% 85%;
+    --primary-dark: 25 55% 55%;
+
+    --secondary: 340 25% 15%;
+    --secondary-foreground: 340 25% 85%;
+
+    --accent: 330 35% 20%;
+    --accent-foreground: 340 25% 90%;
+
+    --pink-soft: 340 25% 15%;
+    --pink-medium: 340 35% 25%;
+    --pink-deep: 340 45% 35%;
+
+    --muted: 340 15% 15%;
+    --muted-foreground: 340 10% 65%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 15% 20%;
+    --input: 340 15% 15%;
+    --ring: 25 45% 75%;
+
+    /* Dark gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(var(--accent)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--accent)));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
   }
 }
 
@@ -100,6 +167,104 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-inter;
+  }
+}
+
+@layer components {
+  /* Beauty Studio Components */
+  .beauty-gradient {
+    @apply bg-gradient-to-br from-pink-soft via-accent to-background;
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .card-elegant {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-elegant);
+    transition: var(--transition-smooth);
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-beauty {
+    @apply bg-primary hover:bg-primary-dark text-primary-foreground font-medium px-8 py-3 rounded-full;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-bounce);
+  }
+
+  .btn-beauty:hover {
+    @apply scale-105;
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .section-padding {
+    @apply px-6 py-16 lg:px-8 lg:py-24;
+  }
+
+  .container-beauty {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
