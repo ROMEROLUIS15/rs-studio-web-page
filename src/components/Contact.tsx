@@ -24,8 +24,8 @@ const Contact = () => {
       icon: Mail,
       title: "Email",
       description: "Escríbenos para más información",
-      action: "rsstuido.ve@gmail.com",
-      link: "mailto:rsstuido.ve@gmail.com",
+      action: "rsstudio.ve@gmail.com",
+      link: "mailto:rsstudio.ve@gmail.com",
       color: "from-blue-500 to-blue-600"
     }
   ];
@@ -39,7 +39,7 @@ const Contact = () => {
     {
       icon: Clock,
       title: "Horarios",
-      info: "Lun - Vie: 9:00 - 19:00\nSáb: 9:00 - 17:00\nDom: Cerrado"
+      info: "Lun - Vie: 9:00 am - 6:00 pm\nSáb: 9:00 m- 5:00 pm\nDom: Cerrado"
     },
     {
       icon: Phone,
@@ -171,7 +171,7 @@ const Contact = () => {
                   Preguntar por WhatsApp
                 </Button>
               </a>
-              <a href="mailto:rsstuido.ve@gmail.com">
+              <a href="mailto:rsstudio.ve@gmail.com">
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                   <Mail className="w-4 h-4 mr-2" />
                   Enviar Email

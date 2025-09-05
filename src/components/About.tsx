@@ -31,7 +31,7 @@ const About = () => {
         {/* Header */}
         <div className="text-center mb-16 slide-up">
           <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            About Me
+            Sobre mí
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-8"></div>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">

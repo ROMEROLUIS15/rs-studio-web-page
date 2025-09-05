@@ -61,7 +61,7 @@ const Footer = () => {
               <p>Calle 21 con Av 3 Independencia</p>
               <p>C.C. Galerías de Antaño, Local 19</p>
               <p>+58 4247093000</p>
-              <p>rsstuido.ve@gmail.com</p>
+              <p>rsstudio.ve@gmail.com</p>
             </div>
             
             {/* Social Links */}
@@ -83,7 +83,7 @@ const Footer = () => {
                 <MessageCircle className="w-5 h-5" />
               </a>
               <a 
-                href="mailto:rsstuido.ve@gmail.com"
+                href="mailto:rsstudio.ve@gmail.com"
                 className="p-2 rounded-full bg-background/10 hover:bg-background/20 transition-colors"
               >
                 <Mail className="w-5 h-5" />
