@@ -272,7 +272,7 @@ const Gallery = () => {
       id: 5,
       title: "Uñas Acrílicas Elegantes",
       category: "Uñas",
-      image: "/pestañas.jpeg", // Puedes cambiar esta por otra imagen de uñas
+      image: "/uñas 1.jpeg", // Puedes cambiar esta por otra imagen de uñas
       description: "Uñas acrílicas con acabado elegante y duradero"
     },
     {
