@@ -27,7 +27,7 @@ const Hero = () => {
           
           {/* Subtitle */}
           <p className="font-inter text-xl md:text-2xl text-muted-foreground mb-4 max-w-2xl mx-auto">
-            Especialistas en Pestañas, Uñas y Microblading
+            Especialistas en Pestañas y Uñas
           </p>
           
           {/* Description */}

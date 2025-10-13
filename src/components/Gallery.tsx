@@ -244,48 +244,34 @@ const Gallery = () => {
       id: 1,
       title: "Extensiones Volumen Ruso",
       category: "Pestañas",
-      image: "/pestañas.jpeg", // Usando tu imagen
+      image: "/pestañas.jpeg",
       description: "Trabajo de extensiones con técnica de volumen ruso para mirada dramática"
     },
     {
       id: 2,
-      title: "Microblading Natural",
-      category: "Cejas",
-      image: "/cejas 1.jpeg", // Usando tu imagen
-      description: "Microblading con diseño natural que realza la forma natural de las cejas"
-    },
-    {
-      id: 3,
       title: "Nail Art Floral",
       category: "Uñas",
-      image: "/pestañas 2.jpeg", // Puedes cambiar esta por una imagen de uñas
+      image: "/pestañas 2.jpeg",
       description: "Diseño floral delicado con técnica de nail art profesional"
     },
     {
-      id: 4,
+      id: 3,
       title: "Pestañas Clásicas",
       category: "Pestañas",
-      image: "/pestañas 3.jpeg", // Puedes cambiar esta por otra imagen de pestañas
+      image: "/pestañas 3.jpeg",
       description: "Extensiones clásicas para un look natural y elegante"
     },
     {
-      id: 5,
+      id: 4,
       title: "Uñas Acrílicas Elegantes",
       category: "Uñas",
-      image: "/uñas 1.jpeg", // Puedes cambiar esta por otra imagen de uñas
+      image: "/uñas 1.jpeg",
       description: "Uñas acrílicas con acabado elegante y duradero"
-    },
-    {
-      id: 6,
-      title: "Cejas Definidas", // Nuevo título
-      category: "Cejas",
-      image: "/cejas 2.jpeg", // Usando tu segunda imagen de cejas
-      description: "Diseño y microblading para cejas perfectamente definidas"
     }
   ]);
 
   const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const categories = ["Todos", "Pestañas", "Uñas", "Cejas"];
+  const categories = ["Todos", "Pestañas", "Uñas"];
 
   const filteredItems = selectedCategory === "Todos" 
     ? galleryItems 
@@ -294,8 +280,7 @@ const Gallery = () => {
   const getCategoryColor = (category: string) => {
     const colors = {
       "Pestañas": "bg-pink-soft text-pink-deep",
-      "Uñas": "bg-accent text-accent-foreground", 
-      "Cejas": "bg-primary/10 text-primary"
+      "Uñas": "bg-accent text-accent-foreground"
     };
     return colors[category as keyof typeof colors] || "bg-muted text-muted-foreground";
   };

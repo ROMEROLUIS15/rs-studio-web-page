@@ -147,18 +147,6 @@ const Services = () => {
         "Nail art personalizado"
       ],
       image: "/uñas 1.jpeg"
-    },
-    {
-      icon: Sparkles,
-      title: "Microblading",
-      description: "Cejas perfectas con técnica de microblading semi-permanente",
-      features: [
-        "Microblading",
-        "Diseño de cejas",
-        "Retoque anual",
-        "Asesoramiento personalizado"
-      ],
-      image: "/pestañas 3.jpeg"
     }
   ];
 
@@ -177,7 +165,7 @@ const Services = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {services.map((service, index) => (
             <Card key={index} className="card-elegant border-0 overflow-hidden group hover:scale-105 transition-all duration-300">
               {/* Service Image */}

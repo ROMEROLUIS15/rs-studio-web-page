@@ -50,7 +50,7 @@ const About = () => {
             <div className="space-y-4 text-muted-foreground">
               <p className="leading-relaxed">
                 Con más de 7 años de experiencia en el mundo de la estética, he dedicado mi carrera 
-                a perfeccionar el arte del microblading, el diseño de pestañas y el cuidado de uñas.
+                a perfeccionar el diseño de pestañas y el cuidado de uñas.
               </p>
               <p className="leading-relaxed">
                 Cada día me levanto emocionada por ayudar a mis clientas a descubrir su mejor versión. 
