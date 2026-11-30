@@ -1,73 +1,52 @@
-# Welcome to your Lovable project
+# RS Studio
 
-## Project info
+Sitio de RS Studio en Mérida, Venezuela. Presenta microblading, pestañas y cejas, con uñas como servicio adicional. La clienta puede explorar la galería y reservar por WhatsApp. El asesor visual tiene un modo de demostración identificado y una ruta directa de contacto cuando el análisis no está disponible.
 
-**URL**: https://lovable.dev/projects/55611da0-334e-4d73-8a11-f5fc116cdc7e
+## Ejecutá el proyecto
 
-## How can I edit this code?
+Usá Node.js 24, npm, Python 3.12 y `uv`. Instalá desde los lockfiles.
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/55611da0-334e-4d73-8a11-f5fc116cdc7e) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-Use npm with Node.js 20.19+ on the 20.x line, 22.13+ on the 22.x line, or Node.js 24+. [Install Node.js with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+```bash
 npm ci
+uv sync --project backend --locked --python 3.12
+cp .env.example .env
+```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+Iniciá la API y Vite en terminales separadas, desde la raíz.
+
+```bash
+uv run --project backend --locked uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+El proxy de Vite conecta `/api` con la API local. El sitio usa rutas del mismo origen. El entorno de despliegue debe servir `/api` en el origen del frontend y configurar un volumen persistente para la base de idempotencia de la API cuando se utilice SQLite.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+FastAPI lee `.env` desde la raíz y da prioridad a las variables del proceso. Con `RS_STUDIO_ENVIRONMENT=production`, exige un identificador de instalación válido y una ruta absoluta para SQLite. El arranque se interrumpe ante errores de configuración o de inicialización del archivo de base de datos.
 
-**Use GitHub Codespaces**
+## Verificación
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm exec -- playwright install --only-shell chromium
+npm run verify
+```
 
-## What technologies are used for this project?
+La [guía de entrega](scripts/README.md) documenta la instalación de Gitleaks y los hooks, los controles de GitHub y el artefacto verificable.
 
-This project is built with:
+Las pruebas HTTP usan imágenes sintéticas y cubren el contrato de datos, la validación y la idempotencia. El [benchmark de demostración](evals/benchmark_results.md) verifica fixtures deterministas. Consultá las [reglas de AI Engineering](docs/ai-engineering.md) para evaluar un modelo real antes de activarlo.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+El E2E móvil usa Chromium, Vite y FastAPI. Verifica la estabilidad visual del resultado y el enlace de reserva. La [evaluación de visión](evals/README.md) se ejecuta por separado con imágenes autorizadas.
 
-## How can I deploy this project?
+## Responsabilidades
 
-Simply open [Lovable](https://lovable.dev/projects/55611da0-334e-4d73-8a11-f5fc116cdc7e) and click on Share -> Publish.
+| Capa | Trabajo |
+| --- | --- |
+| Vite y React | Páginas, catálogo público, galería y recorrido de la clienta. |
+| FastAPI | Valida las entradas, aplica límites y conserva el resultado mínimo para reintentos idempotentes. |
+| Cronix | Gestiona servicios vigentes, disponibilidad y citas a través del canal de WhatsApp configurado por el negocio. |
 
-## Can I connect a custom domain to my Lovable project?
+Leé [AGENTS.md](AGENTS.md) antes de cambiar el proyecto. El [estándar de ingeniería](docs/engineering-standards.md) reúne las reglas de arquitectura, seguridad y entrega.
 
-Yes, you can!
+## Estudio
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- Mérida, Venezuela. C.C. Galerías de Antaño, Local 19.
+- [RS Studio en Instagram](https://www.instagram.com/rsstudio.ve/)
