@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo="$(git rev-parse --show-toplevel)"
+cd "$repo"
+export GIT_NO_REPLACE_OBJECTS=1
+
+revisions=()
+declare -A seen=()
+object_format="$(git rev-parse --show-object-format)"
+case "$object_format" in
+  sha1) oid_pattern='^[a-f0-9]{40}$' ;;
+  sha256) oid_pattern='^[a-f0-9]{64}$' ;;
+  *) printf 'Formato de objetos Git incompatible: %s.\n' "$object_format" >&2; exit 1 ;;
+esac
+
+while read -r local_ref local_oid remote_ref remote_oid extra || [[ -n "$local_ref" ]]; do
+  if [[ -z "$local_ref" || -z "$remote_ref" || -n "$extra" ||
+        ! "$local_oid" =~ $oid_pattern || ! "$remote_oid" =~ $oid_pattern ]]; then
+    printf '%s\n' 'Git no entregó un identificador de revisión válido.' >&2
+    exit 1
+  fi
+  if [[ "$local_oid" =~ ^0+$ ]]; then
+    continue
+  fi
+  if ! commit="$(git rev-parse --verify --quiet "$local_oid^{commit}")"; then
+    printf 'No se pudo resolver %s como commit.\n' "$local_oid" >&2
+    exit 1
+  fi
+  if [[ -z "${seen[$commit]+registrado}" ]]; then
+    seen[$commit]=1
+    revisions+=("$commit")
+  fi
+done
+
+if ((${#revisions[@]} == 0)); then
+  exit 0
+fi
+
+if ! bash scripts/scan-secrets.sh "--log-opts=${revisions[*]}"; then
+  printf 'Falló el escaneo de secretos para las revisiones %s.\n' "${revisions[*]}" >&2
+  exit 1
+fi
+
+git_local_env="$(git rev-parse --local-env-vars)"
+mapfile -t git_variables <<< "$git_local_env"
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/rs-studio-pre-push.XXXXXX")"
+trap 'rm -rf -- "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+for commit in "${revisions[@]}"; do
+  snapshot="$scratch/$commit"
+  printf 'Verificando el commit %s.\n' "$commit"
+  if ! (
+    unset "${git_variables[@]}"
+    export GIT_NO_REPLACE_OBJECTS=1
+    git clone --quiet --local --shared --no-checkout --template= \
+      -c core.hooksPath=/dev/null -- "$repo" "$snapshot" &&
+      git -C "$snapshot" checkout --quiet --detach "$commit" &&
+      cd "$snapshot" &&
+      npm ci --prefer-offline --no-audit --no-fund &&
+      uv sync --project backend --locked &&
+      npm run verify
+  ); then
+    printf 'Falló la verificación del commit %s.\n' "$commit" >&2
+    exit 1
+  fi
+done

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+git diff --cached --check
+bash scripts/scan-secrets.sh --staged
+
+while IFS= read -r -d '' path; do
+  case "$path" in
+    *.ts|*.tsx)
+      git show ":$path" | npm exec --no -- eslint --stdin --stdin-filename "$path"
+      ;;
+    backend/*.py|evals/*.py)
+      git show ":$path" | uv run --project backend --locked ruff check \
+        --config backend/pyproject.toml --no-cache --stdin-filename "$path" -
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)

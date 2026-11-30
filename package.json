@@ -8,8 +8,13 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "test:e2e": "playwright test"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tests/e2e/tsconfig.json",
+    "test": "node --test tests/frontend/style-advisor.test.mjs tests/harness/pre-push.test.mjs",
+    "test:contract": "node --test tests/harness/web-api.test.mjs",
+    "test:e2e": "playwright test",
+    "verify": "bash scripts/verify.sh",
+    "hooks:install": "bash scripts/install-hooks.sh",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

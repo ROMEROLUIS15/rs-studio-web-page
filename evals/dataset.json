@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tc-001",
+    "description": "Pestañas naturales con efecto rímel diario",
+    "image_mock": "data:image/jpeg;base64,mock_classic_lashes_1",
+    "goal": "natural",
+    "expected_category": "pestanas",
+    "expected_top_service": "pestanas-clasicas",
+    "acceptable_alternatives": ["pestanas-lifting", "pestanas-hibridas"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-002",
+    "description": "Abanicos tupidos negros para noche / evento",
+    "image_mock": "data:image/jpeg;base64,mock_volume_lashes_1",
+    "goal": "dramatico",
+    "expected_category": "pestanas",
+    "expected_top_service": "pestanas-volumen-ruso",
+    "acceptable_alternatives": ["pestanas-hibridas"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-003",
+    "description": "Pestaña propia curvada sin extensiones",
+    "image_mock": "data:image/jpeg;base64,mock_lash_lift_1",
+    "goal": "natural",
+    "expected_category": "pestanas",
+    "expected_top_service": "pestanas-clasicas",
+    "acceptable_alternatives": ["pestanas-lifting"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-004",
+    "description": "Diseño de uñas con encapsulado y decoración francesa moderna",
+    "image_mock": "data:image/jpeg;base64,mock_nail_art_1",
+    "goal": "evento",
+    "expected_category": "unas",
+    "expected_top_service": "unas-nail-art",
+    "acceptable_alternatives": ["unas-acrilicas-elegantes"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-005",
+    "description": "Uñas nude limpias con cutícula pulida",
+    "image_mock": "data:image/jpeg;base64,mock_gel_polish_1",
+    "goal": "diario",
+    "expected_category": "unas",
+    "expected_top_service": "unas-gel-polish",
+    "acceptable_alternatives": ["unas-acrilicas-elegantes"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-006",
+    "description": "Cejas peinadas orgánicas hacia arriba con fijación",
+    "image_mock": "data:image/jpeg;base64,mock_brow_lamination_1",
+    "goal": "natural",
+    "expected_category": "cejas",
+    "expected_top_service": "cejas-laminado",
+    "acceptable_alternatives": ["cejas-microblading"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-007",
+    "description": "Microblading pelo a pelo para cejas despobladas",
+    "image_mock": "data:image/jpeg;base64,mock_microblading_1",
+    "goal": "natural",
+    "expected_category": "cejas",
+    "expected_top_service": "cejas-microblading",
+    "acceptable_alternatives": ["cejas-laminado"],
+    "is_valid_beauty_image": true
+  },
+  {
+    "id": "tc-008",
+    "description": "Caso negativo: foto de un automóvil o meme",
+    "image_mock": "data:image/jpeg;base64,mock_car_photo",
+    "goal": "natural",
+    "expected_category": null,
+    "expected_top_service": null,
+    "acceptable_alternatives": [],
+    "is_valid_beauty_image": false
+  },
+  {
+    "id": "tc-009",
+    "description": "Caso negativo: payload vacío o corrupto",
+    "image_mock": "",
+    "goal": "natural",
+    "expected_category": null,
+    "expected_top_service": null,
+    "acceptable_alternatives": [],
+    "is_valid_beauty_image": false
+  }
+]

@@ -1,0 +1,110 @@
+name: Engineering checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install verified Gitleaks release
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --output "$archive" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" \
+            | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Scan candidate history with redaction
+        run: bash scripts/scan-secrets.sh "--log-opts=$GITHUB_SHA"
+
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.2"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - name: Audit npm lockfile
+        run: npm audit --package-lock-only --audit-level=high
+      - name: Audit Python lockfile
+        run: uv audit --project backend --locked --python-version 3.12
+
+  verify:
+    needs: [secrets, dependencies]
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.2"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          uv sync --project backend --locked
+      - name: Install Chromium for mobile verification
+        run: npm exec -- playwright install --with-deps --only-shell chromium
+      - name: Run shared verification
+        run: npm run verify -- --ci-dist
+      - name: Package verified source and build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          build_time="$(git show -s --format=%ct "$GITHUB_SHA")"
+          mkdir -p "$RUNNER_TEMP/release"
+          LC_ALL=C tar --sort=name --mtime="@$build_time" --owner=0 --group=0 --numeric-owner \
+            --exclude=__pycache__ -cf - dist vercel.json backend/app backend/pyproject.toml backend/uv.lock \
+            | gzip -n > "$RUNNER_TEMP/release/rs-studio.tar.gz"
+          cd "$RUNNER_TEMP/release"
+          printf '%s\n' "$GITHUB_SHA" > REVISION
+          sha256sum rs-studio.tar.gz REVISION > SHA256SUMS
+      - name: Upload verified release artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rs-studio-${{ github.sha }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          compression-level: 0
+
+  quality-gate:
+    name: RS Studio Quality Gate
+    if: ${{ always() }}
+    needs: [secrets, dependencies, verify]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Require every verification to succeed
+        shell: bash
+        env:
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+          DEPENDENCIES_RESULT: ${{ needs.dependencies.result }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+        run: |
+          printf 'secrets=%s dependencies=%s verify=%s\n' "$SECRETS_RESULT" "$DEPENDENCIES_RESULT" "$VERIFY_RESULT"
+          [[ "$SECRETS_RESULT" == success && "$DEPENDENCIES_RESULT" == success && "$VERIFY_RESULT" == success ]]
