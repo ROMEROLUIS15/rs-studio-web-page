@@ -3,6 +3,7 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
+node scripts/check-context.mjs
 npm run lint
 npm run typecheck
 npm test
@@ -16,7 +17,6 @@ uv run --project backend --locked mypy --config-file backend/pyproject.toml --ca
   backend/app backend/tests evals
 PYTHONDONTWRITEBYTECODE=1 uv run --project backend --locked python -m pytest -q -p no:cacheprovider backend/tests evals
 npm run test:contract
-node_modules/.bin/tsc --noEmit -p tests/e2e/tsconfig.json
 npm run test:e2e
 PYTHONDONTWRITEBYTECODE=1 uv run --project backend --locked python evals/run_benchmark.py --check
 

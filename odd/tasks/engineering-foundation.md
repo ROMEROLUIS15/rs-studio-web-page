@@ -14,6 +14,8 @@ Verificación prevista con `npm`, `uv`, pruebas HTTP de FastAPI y comprobaciones
 7. **S7** Ejecutar una evaluación optativa de visión en un conjunto etiquetado fuera de Git. Medir calibración, precisión con confianza ≥0,85, matriz de confusión, latencia p50/p95 y costo por inferencia con el consumo reportado.
 8. **S8** Verificar el recorrido móvil con Playwright, una imagen sintética, la estabilidad visual de la recomendación y el enlace de reserva con `#rsstudio`.
 9. **S9** Validar la configuración de FastAPI al iniciar y emitir telemetría JSON sanitizada con correlación, latencia, consumo y resultado HTTP.
+10. **S10** Validar en el índice la presencia y navegación del contexto técnico, y bloquear archivos de entorno privados versionados incluso si el escáner no reconoce secretos.
+11. **S11** Dejar la revisión local alineada con su rama publicada y documentar qué prueba activa cada regla. Mantener aplazada la evaluación real del modelo.
 
 ## Tasks
 
@@ -27,6 +29,8 @@ Verificación prevista con `npm`, `uv`, pruebas HTTP de FastAPI y comprobaciones
 - [x] **T8** S8 · Flujo móvil y estabilidad visual · delegado · `26b7781` · Chromium probó contrato HTTP, CLS y enlace · Risk item 5.
 - [x] **T9** S9 · Configuración y telemetría del backend · delegado · `86c2a9a` · 16 pruebas y verificación independiente · Risk item 2.
 - [ ] **T10** S6–S9 · Validación integrada y entrega mediante cadena de PRs sobre rama de integración · Risk item 5.
+- [x] **T11** S10 · Validación ejecutable del contexto y archivos de entorno · delegado · tres regresiones de índice y doce pruebas Node · Risk items 2 y 5.
+- [ ] **T12** S11 · Contexto operativo, publicación y sincronización local · inline · Risk item 5.
 
 ## Log
 
@@ -44,3 +48,4 @@ Verificación prevista con `npm`, `uv`, pruebas HTTP de FastAPI y comprobaciones
 - **L12** El hook se ejecuta localmente mediante `.githooks`. La ejecución de GitHub Actions y el uso de `RS Studio Quality Gate` como check obligatorio en `main` quedan pendientes de configuración en el repositorio remoto.
 - **L13** La prueba móvil reprodujo un desplazamiento del diálogo de 34,55 px; con el marco fijo pasó los límites de 2 px y CLS 0,10. El flujo conservó la etiqueta `#rsstudio`, el servicio y la referencia de la recomendación.
 - **L14** Las pruebas independientes comprobaron que el evaluador rechaza redirecciones y rutas externas, y que FastAPI conserva la base y el contenido del replay al rechazar claves que entran en conflicto. La ejecución real de visión requiere un conjunto autorizado y credenciales en el entorno de evaluación.
+- **L15** La medición visual real queda aplazada. La regresión del evaluador usa el transporte simulado y el recorrido web usa la API de demostración.

@@ -67,6 +67,7 @@
 - [x] Arranque validado y eventos JSON sanitizados de FastAPI. Pasaron 16 pruebas de backend.
 - [x] Recorrido móvil en Chromium con Vite y FastAPI, estabilidad de la recomendación y destino de WhatsApp con `#rsstudio`.
 - [x] [Evaluación optativa de visión](evals/README.md), con cinco pruebas deterministas del proveedor, el CLI y las métricas.
+- [x] Control del contexto y archivos de entorno sobre el índice de Git. Pasaron tres pruebas de regresión y los seis casos del hook de push.
 - [ ] Comprobar la ejecución de GitHub Actions, aplicar checks obligatorios y verificar cabeceras y smoke en el entorno autorizado.
 
 ---
@@ -75,4 +76,4 @@
 - [ ] **T-1: Validación visual de escritorio:** Revisar la responsividad de la portada y el asesor en escritorio.
 - [ ] **T-2: Inferencia visual real:** Integrar el proveedor elegido mediante un adaptador y credenciales del servidor. Verificar la versión candidata con las [reglas de AI Engineering](docs/ai-engineering.md) antes de activarla.
 - [ ] **T-3: Prueba de mensajería con Cronix:** Enviar un mensaje de prueba desde un teléfono al WhatsApp oficial (+58 424 709 3000) con el formato `#rsstudio` y verificar la respuesta del bot de Cronix.
-- [ ] **T-4: Medición visual real:** Preparar fotos autorizadas fuera de Git, obtener etiquetas del estudio y ejecutar el [benchmark de visión](evals/README.md) con la versión y tarifas del candidato.
+- [ ] **T-4: Medición visual real (aplazada):** Cuando se retome, preparar un conjunto etiquetado y autorizado fuera de Git. Ejecutar el [benchmark de visión](evals/README.md) con la versión y tarifas del candidato.
