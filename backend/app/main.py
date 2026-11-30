@@ -1,12 +1,10 @@
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from hashlib import sha256
-from os import environ
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from typing import Annotated
-from urllib.parse import urlsplit
-from uuid import RFC_4122, UUID, uuid4
+from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -18,14 +16,14 @@ from .http_boundaries import (
     ANALYZE_STYLE_PATH,
     APIHeadersMiddleware,
     LimitedImageBodyMiddleware,
-    security_headers,
 )
 from .idempotency import IdempotencyStore, Replay
 from .image_input import decode_image
 from .schemas import AnalyzeStyleRequest, MatchedGalleryItem, StyleAnalysisResponse, StyleGoal
+from .settings import DEFAULT_DB, DEFAULT_NAMESPACE, Settings, normalize_origins
+from .telemetry import REQUEST_ID_HEADER, RequestTelemetryMiddleware, normalized_idempotency_key
 
 VERSION = "1.0.0"
-DEFAULT_DB = Path(__file__).resolve().parents[1] / ".runtime" / "idempotency.sqlite3"
 
 
 def demo_recommendation(goal: StyleGoal) -> StyleAnalysisResponse:
@@ -94,40 +92,17 @@ def demo_recommendation(goal: StyleGoal) -> StyleAnalysisResponse:
         )
 
 
-def normalize_origins(origins: tuple[str, ...]) -> list[str]:
-    allowed = []
-    for origin in origins:
-        parts = urlsplit(origin)
-        if (
-            "*" in origin
-            or parts.scheme not in ("https", "http")
-            or not parts.hostname
-            or parts.username is not None
-            or parts.password is not None
-            or parts.path
-            or parts.query
-            or parts.fragment
-        ):
-            raise ValueError("RS_STUDIO_ALLOWED_ORIGINS debe contener orígenes HTTP explícitos.")
-        allowed.append(origin)
-    return allowed
-
-
 def operation_key(value: str | None) -> str:
-    if value is not None:
-        try:
-            key = UUID(value)
-            if key.version == 4 and key.variant == RFC_4122 and str(key) == value.lower():
-                return str(key)
-        except ValueError:
-            pass
-    raise HTTPException(status_code=400, detail="Idempotency-Key debe ser un UUID v4.")
+    key = normalized_idempotency_key(value)
+    if key is None:
+        raise HTTPException(status_code=400, detail="Idempotency-Key debe ser un UUID v4.")
+    return key
 
 
 def create_app(
     *,
     db_path: Path = DEFAULT_DB,
-    namespace: str = "rs-studio",
+    namespace: str = DEFAULT_NAMESPACE,
     allowed_origins: tuple[str, ...] = (),
     recommender: Callable[[StyleGoal], StyleAnalysisResponse] = demo_recommendation,
 ) -> FastAPI:
@@ -137,7 +112,10 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        store.initialize()
+        try:
+            store.initialize()
+        except (OSError, SQLiteError):
+            raise RuntimeError("No se pudo inicializar la persistencia del asesor.") from None
         yield
 
     application = FastAPI(
@@ -155,22 +133,15 @@ def create_app(
         allow_credentials=False,
         allow_methods=["POST"],
         allow_headers=["Content-Type", "Idempotency-Key"],
-        expose_headers=["Retry-After"],
+        expose_headers=["Retry-After", REQUEST_ID_HEADER],
     )
     application.add_middleware(APIHeadersMiddleware)
+    application.add_middleware(RequestTelemetryMiddleware)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_: Request, __: RequestValidationError) -> JSONResponse:
         return JSONResponse(
             {"detail": "Los datos de la solicitud no son válidos."}, status_code=422
-        )
-
-    @application.exception_handler(Exception)
-    async def internal_error(request: Request, _: Exception) -> JSONResponse:
-        return JSONResponse(
-            {"detail": "El asesor no pudo completar la solicitud."},
-            status_code=500,
-            headers=security_headers(request.url.scheme),
         )
 
     @application.get("/health")
@@ -179,6 +150,7 @@ def create_app(
 
     @application.post(ANALYZE_STYLE_PATH)
     def analyze_style_endpoint(
+        request: Request,
         payload: AnalyzeStyleRequest,
         idempotency_key: Annotated[str | None, Header(max_length=36)] = None,
     ) -> StyleAnalysisResponse:
@@ -193,16 +165,19 @@ def create_app(
         try:
             reservation = store.claim(key, fingerprint)
             if reservation == "conflict":
+                request.state.advisor_outcome = "conflict"
                 raise HTTPException(
                     status_code=409, detail="La clave ya identifica otra solicitud."
                 )
             if reservation == "pending":
+                request.state.advisor_outcome = "pending"
                 raise HTTPException(
                     status_code=409,
                     detail="La solicitud sigue en curso.",
                     headers={"Retry-After": "1"},
                 )
             if isinstance(reservation, Replay):
+                request.state.advisor_outcome = "replay"
                 return StyleAnalysisResponse.model_validate_json(reservation.response)
 
             try:
@@ -211,6 +186,7 @@ def create_app(
             except Exception:
                 store.abandon_demo(key, reservation)
                 raise
+            request.state.advisor_outcome = "demo"
             return result
         except SQLiteError as exc:
             raise HTTPException(
@@ -222,12 +198,9 @@ def create_app(
     return application
 
 
+settings = Settings()
 app = create_app(
-    db_path=Path(environ.get("RS_STUDIO_IDEMPOTENCY_DB", str(DEFAULT_DB))),
-    namespace=environ.get("RS_STUDIO_NAMESPACE", "rs-studio"),
-    allowed_origins=tuple(
-        origin.strip()
-        for origin in environ.get("RS_STUDIO_ALLOWED_ORIGINS", "").split(",")
-        if origin.strip()
-    ),
+    db_path=settings.idempotency_db or DEFAULT_DB,
+    namespace=settings.namespace or DEFAULT_NAMESPACE,
+    allowed_origins=settings.allowed_origins,
 )
