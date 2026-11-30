@@ -1,391 +1,177 @@
-// Este archivo define el componente Gallery para mostrar una galería de trabajos.
-// Utiliza React y varios componentes de una librería de interfaz de usuario.
-// El estado se gestiona con `useState` para los elementos de la galería,
-// la categoría seleccionada y la lógica de filtrado.
-
-// Importaciones necesarias de React y otros componentes
-// import { useState } from "react";
-// import { Card } from "@/components/ui/card";
-// import { Badge } from "@/components/ui/badge";
-// import { Button } from "@/components/ui/button";
-// import { Plus, Edit, Trash2 } from "lucide-react";
-
-// Define la estructura de los datos para cada elemento de la galería
-// interface GalleryItem {
-//   id: number;
-//   title: string;
-//   category: string;
-//   image: string;
-//   description: string;
-// }
-
-// El componente principal de la galería
-// const Gallery = () => {
-//   // Estado para almacenar los elementos de la galería.
-//   // En una aplicación real, esta información se obtendría de una API o base de datos.
-//   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([
-//     {
-//       id: 1,
-//       title: "Extensiones Volumen Ruso",
-//       category: "Pestañas",
-//       image: "/public/pestañas.jpeg",
-//       description: "Trabajo de extensiones con técnica de volumen ruso para mirada dramática"
-//     },
-//     {
-//       id: 2,
-//       title: "Microblading Natural",
-//       category: "Cejas",
-//       image: "/placeholder-work2.jpg",
-//       description: "Microblading con diseño natural que realza la forma natural de las cejas"
-//     },
-//     {
-//       id: 3,
-//       title: "Nail Art Floral",
-//       category: "Uñas",
-//       image: "/placeholder-work3.jpg",
-//       description: "Diseño floral delicado con técnica de nail art profesional"
-//     },
-//     {
-//       id: 4,
-//       title: "Pestañas Clásicas",
-//       category: "Pestañas",
-//       image: "/placeholder-work4.jpg",
-//       description: "Extensiones clásicas para un look natural y elegante"
-//     },
-//     {
-//       id: 5,
-//       title: "Uñas Acrílicas Elegantes",
-//       category: "Uñas",
-//       image: "/placeholder-work5.jpg",
-//       description: "Uñas acrílicas con acabado elegante y duradero"
-//     },
-//     {
-//       id: 6,
-//       title: "Cejas Perfectas",
-//       category: "Cejas",
-//       image: "/placeholder-work6.jpg",
-//       description: "Diseño y microblading para cejas perfectamente definidas"
-//     }
-//   ]);
-
-//   // Estado para la categoría actualmente seleccionada por el usuario
-//   const [selectedCategory, setSelectedCategory] = useState("Todos");
-//   // Array de categorías para el filtro
-//   const categories = ["Todos", "Pestañas", "Uñas", "Cejas"];
-
-//   // Lógica para filtrar los elementos de la galería según la categoría seleccionada
-//   const filteredItems = selectedCategory === "Todos" 
-//     ? galleryItems 
-//     : galleryItems.filter(item => item.category === selectedCategory);
-
-//   // Función para determinar el color de la insignia de la categoría
-//   const getCategoryColor = (category: string) => {
-//     const colors = {
-//       "Pestañas": "bg-pink-soft text-pink-deep",
-//       "Uñas": "bg-accent text-accent-foreground", 
-//       "Cejas": "bg-primary/10 text-primary"
-//     };
-//     return colors[category as keyof typeof colors] || "bg-muted text-muted-foreground";
-//   };
-
-//   // Manejador de eventos para agregar un nuevo trabajo
-//   const handleAddWork = () => {
-//     // En una aplicación real, esto abriría un modal para un formulario.
-//     alert("Funcionalidad para agregar trabajos - próximamente");
-//   };
-
-//   // Manejador de eventos para editar un trabajo existente
-//   const handleEditWork = (id: number) => {
-//     // En una aplicación real, esto abriría un modal de edición.
-//     alert(`Editar trabajo con ID: ${id} - próximamente`);
-//   };
-
-//   // Manejador de eventos para eliminar un trabajo
-//   const handleDeleteWork = (id: number) => {
-//     // En una aplicación real, se mostraría un diálogo de confirmación.
-//     if (confirm("¿Estás segura de que quieres eliminar este trabajo?")) {
-//       setGalleryItems(prev => prev.filter(item => item.id !== id));
-//     }
-//   };
-
-//   // La estructura de la interfaz de usuario que se renderizará
-//   return (
-//     <section id="gallery" className="section-padding bg-background">
-//       <div className="container-beauty">
-//         // Encabezado de la galería
-//         <div className="text-center mb-16 slide-up">
-//           <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6 text-foreground">
-//             Galería de Trabajos
-//           </h2>
-//           <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-8"></div>
-//           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-//             Descubre algunos de nuestros trabajos más destacados y déjate inspirar
-//           </p>
-//         </div>
-
-//         // Controles de administración
-//         <div className="flex justify-center mb-8">
-//           <Button onClick={handleAddWork} className="btn-beauty">
-//             <Plus className="w-4 h-4 mr-2" />
-//             Agregar Trabajo
-//           </Button>
-//         </div>
-
-//         // Filtros de categoría
-//         <div className="flex flex-wrap justify-center gap-3 mb-12">
-//           {categories.map((category) => (
-//             <button
-//               key={category}
-//               onClick={() => setSelectedCategory(category)}
-//               className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-//                 selectedCategory === category
-//                   ? "bg-primary text-primary-foreground scale-105"
-//                   : "bg-muted hover:bg-accent text-muted-foreground hover:text-accent-foreground"
-//               }`}
-//             >
-//               {category}
-//             </button>
-//           ))}
-//         </div>
-
-//         // La cuadrícula de la galería que muestra los elementos filtrados
-//         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-//           {filteredItems.map((item) => (
-//             <Card key={item.id} className="card-elegant border-0 overflow-hidden group">
-//               // Contenedor de la imagen y los botones de acción
-//               <div className="aspect-square bg-gradient-to-br from-pink-soft to-accent relative overflow-hidden">
-//                 // Marcador de posición para la imagen real del trabajo
-//                 <div className="absolute inset-0 flex items-center justify-center">
-//                   <span className="text-primary font-medium">Imagen del Trabajo</span>
-//                 </div>
-//                 
-//                 // Capa de superposición con los botones de editar y eliminar
-//                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2">
-//                   <Button
-//                     size="sm"
-//                     variant="secondary"
-//                     onClick={() => handleEditWork(item.id)}
-//                     className="bg-white/20 hover:bg-white/30 text-white border-white/30"
-//                   >
-//                     <Edit className="w-4 h-4" />
-//                   </Button>
-//                   <Button
-//                     size="sm"
-//                     variant="destructive"
-//                     onClick={() => handleDeleteWork(item.id)}
-//                     className="bg-red-500/80 hover:bg-red-500 text-white"
-//                   >
-//                     <Trash2 className="w-4 h-4" />
-//                   </Button>
-//                 </div>
-//               </div>
-//               
-//               // Contenido de la tarjeta (título, categoría y descripción)
-//               <div className="p-6">
-//                 <div className="flex items-center justify-between mb-3">
-//                   <h3 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
-//                     {item.title}
-//                   </h3>
-//                   <Badge className={`${getCategoryColor(item.category)} border-0`}>
-//                     {item.category}
-//                   </Badge>
-//                 </div>
-//                 <p className="text-sm text-muted-foreground leading-relaxed">
-//                   {item.description}
-//                 </p>
-//               </div>
-//             </Card>
-//           ))}
-//         </div>
-
-//         // Mensaje para el estado vacío (cuando no hay elementos para mostrar)
-//         {filteredItems.length === 0 && (
-//           <div className="text-center py-16">
-//             <div className="card-elegant rounded-2xl p-8 max-w-md mx-auto">
-//               <h3 className="font-playfair text-2xl font-semibold mb-4 text-foreground">
-//                 No hay trabajos en esta categoría
-//               </h3>
-//               <p className="text-muted-foreground mb-6">
-//                 Selecciona otra categoría o agrega un nuevo trabajo
-//               </p>
-//               <Button onClick={handleAddWork} className="btn-beauty">
-//                 <Plus className="w-4 h-4 mr-2" />
-//                 Agregar Trabajo
-//               </Button>
-//             </div>
-//           </div>
-//         )}
-//       </div>
-//     </section>
-//   );
-// };
-
-// Exporta el componente para que pueda ser utilizado en otros archivos
-// export default Gallery;
-
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Sparkles, MessageCircle, Maximize2, Tag } from "lucide-react";
+import { openWhatsAppBooking } from "@/lib/whatsapp";
 
 interface GalleryItem {
   id: number;
   title: string;
-  category: string;
-  image: string; // La ruta de la imagen
+  category: "Pestañas" | "Cejas" | "Uñas";
+  image: string;
   description: string;
+  technique: string;
+  matchedCronixService: string;
 }
 
+const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 1,
+    title: "Extensiones Volumen Ruso 4D",
+    category: "Pestañas",
+    image: "/pestañas 3.jpeg",
+    description: "Diseño con abanicos hechos a mano, efecto ojo de gato (Cat Eye) con curvatura D para máxima densidad y definición.",
+    technique: "Volumen Ruso",
+    matchedCronixService: "Volumen Ruso",
+  },
+  {
+    id: 2,
+    title: "Microblading Pelo a Pelo Hiperrealista",
+    category: "Cejas",
+    image: "/cejas 1.jpeg",
+    description: "Reconstrucción y diseño de arco según visagismo facial con trazos finos que se mimetizan con el vello natural.",
+    technique: "Microblading",
+    matchedCronixService: "Microblading",
+  },
+  {
+    id: 3,
+    title: "Manicura Rusa + Gel Polish Nude",
+    category: "Uñas",
+    image: "/uñas 1.jpeg",
+    description: "Limpieza profunda de cutículas con torno, base rubber de nivelación y esmaltado bajo cutícula de acabado cristalino.",
+    technique: "Gel Polish Semipermanente",
+    matchedCronixService: "Gel Polish Semipermanente",
+  },
+  {
+    id: 4,
+    title: "Extensiones Clásicas Efecto Rímel",
+    category: "Pestañas",
+    image: "/pestañas.jpeg",
+    description: "Look natural para el día a día. Aplicación 1:1 preservando la salud de la pestaña biológica.",
+    technique: "Extensiones Clásicas",
+    matchedCronixService: "Extensiones Clásicas",
+  },
+  {
+    id: 5,
+    title: "Laminado Orgánico + Tinte",
+    category: "Cejas",
+    image: "/cejas 2.jpeg",
+    description: "Direccionamiento de vello rebelde con fijación orgánica y tinte vegetal para cejas visualmente más densas y peinadas.",
+    technique: "Laminado de Cejas",
+    matchedCronixService: "Laminado de Cejas",
+  },
+  {
+    id: 6,
+    title: "Lifting de Pestañas + Baño de Keratina",
+    category: "Pestañas",
+    image: "/pestañas 2.jpeg",
+    description: "Curvatura permanente sobre pestaña natural con infusión de vitaminas y tinte negro azulado.",
+    technique: "Lifting de Pestañas",
+    matchedCronixService: "Lifting de Pestañas",
+  },
+];
+
 const Gallery = () => {
-  // Sample gallery items - in a real app this would come from a backend
-  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([
-    {
-      id: 1,
-      title: "Extensiones Volumen Ruso",
-      category: "Pestañas",
-      image: "/pestañas.jpeg",
-      description: "Trabajo de extensiones con técnica de volumen ruso para mirada dramática"
-    },
-    {
-      id: 2,
-      title: "Nail Art Floral",
-      category: "Uñas",
-      image: "/pestañas 2.jpeg",
-      description: "Diseño floral delicado con técnica de nail art profesional"
-    },
-    {
-      id: 3,
-      title: "Pestañas Clásicas",
-      category: "Pestañas",
-      image: "/pestañas 3.jpeg",
-      description: "Extensiones clásicas para un look natural y elegante"
-    },
-    {
-      id: 4,
-      title: "Uñas Acrílicas Elegantes",
-      category: "Uñas",
-      image: "/uñas 1.jpeg",
-      description: "Uñas acrílicas con acabado elegante y duradero"
-    }
-  ]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
+  const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
 
-  const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const categories = ["Todos", "Pestañas", "Uñas"];
+  const categories = ["Todos", "Pestañas", "Cejas", "Uñas"];
 
-  const filteredItems = selectedCategory === "Todos" 
-    ? galleryItems 
-    : galleryItems.filter(item => item.category === selectedCategory);
+  const filteredItems = selectedCategory === "Todos"
+    ? GALLERY_ITEMS
+    : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
 
   const getCategoryColor = (category: string) => {
-    const colors = {
-      "Pestañas": "bg-pink-soft text-pink-deep",
-      "Uñas": "bg-accent text-accent-foreground"
-    };
-    return colors[category as keyof typeof colors] || "bg-muted text-muted-foreground";
-  };
-
-  const handleAddWork = () => {
-    // In a real app, this would open a modal to add new work
-    alert("Funcionalidad para agregar trabajos - próximamente");
-  };
-
-  const handleEditWork = (id: number) => {
-    // In a real app, this would open an edit modal
-    alert(`Editar trabajo con ID: ${id} - próximamente`);
-  };
-
-  const handleDeleteWork = (id: number) => {
-    // In a real app, this would show a confirmation dialog
-    if (confirm("¿Estás segura de que quieres eliminar este trabajo?")) {
-      setGalleryItems(prev => prev.filter(item => item.id !== id));
+    switch (category) {
+      case "Pestañas":
+        return "bg-primary/10 text-primary border-primary/20";
+      case "Uñas":
+        return "bg-accent text-accent-foreground border-accent";
+      case "Cejas":
+        return "bg-amber-500/10 text-amber-700 border-amber-200";
+      default:
+        return "bg-muted text-muted-foreground";
     }
   };
 
   return (
-    <section id="gallery" className="section-padding bg-background">
+    <section id="gallery" className="section-padding bg-background border-t border-border/50">
       <div className="container-beauty">
         {/* Header */}
-        <div className="text-center mb-16 slide-up">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6 text-foreground">
+        <div className="text-center mb-14 slide-up">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+            Resultados Reales
+          </div>
+          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             Galería de Trabajos
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-8"></div>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Descubre algunos de nuestros trabajos más destacados y déjate inspirar
+          <div className="w-16 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-6 rounded-full" />
+          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+            Cada servicio es diseñado exclusivamente para la armonía de tus facciones. Clic en cualquier trabajo para ver detalles técnicos.
           </p>
-        </div>
 
-        {/* Admin Controls */}
-        <div className="flex justify-center mb-8">
-          <Button onClick={handleAddWork} className="btn-beauty">
-            <Plus className="w-4 h-4 mr-2" />
-            Agregar Trabajo
-          </Button>
-        </div>
-
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-                selectedCategory === category
-                  ? "bg-primary text-primary-foreground scale-105"
-                  : "bg-muted hover:bg-accent text-muted-foreground hover:text-accent-foreground"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2 mt-8">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                  selectedCategory === cat
+                    ? "bg-primary text-primary-foreground shadow-md scale-105"
+                    : "bg-card hover:bg-muted text-muted-foreground border border-border"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {filteredItems.map((item) => (
-            <Card key={item.id} className="card-elegant border-0 overflow-hidden group">
-              {/* Image */}
-              <div className="aspect-square bg-gradient-to-br from-pink-soft to-accent relative overflow-hidden">
-                {/* LÍNEA MODIFICADA: Ahora se usa la etiqueta <img> para mostrar la imagen */}
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+            <Card
+              key={item.id}
+              onClick={() => setActiveItem(item)}
+              className="card-elegant overflow-hidden group cursor-pointer rounded-2xl border-border/70 hover:-translate-y-1 transition-all duration-300"
+            >
+              {/* Aspect Square Image Container */}
+              <div className="aspect-[4/3] bg-muted relative overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                
-                {/* Overlay with actions */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => handleEditWork(item.id)}
-                    className="bg-white/20 hover:bg-white/30 text-white border-white/30"
-                  >
-                    <Edit className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="destructive"
-                    onClick={() => handleDeleteWork(item.id)}
-                    className="bg-red-500/80 hover:bg-red-500 text-white"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              
-              {/* Content */}
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <Badge className={`${getCategoryColor(item.category)} border-0`}>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                {/* Badges */}
+                <div className="absolute top-3 left-3">
+                  <Badge className={`${getCategoryColor(item.category)} font-medium text-xs backdrop-blur-md`}>
                     {item.category}
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+
+                {/* Hover overlay hint */}
+                <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="p-2 rounded-full bg-background/80 backdrop-blur-md text-foreground flex items-center shadow-md">
+                    <Maximize2 className="w-4 h-4 text-primary" />
+                  </span>
+                </div>
+              </div>
+
+              {/* Text Card */}
+              <div className="p-5">
+                <h3 className="font-playfair text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                  {item.title}
+                </h3>
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
+                  <Tag className="w-3.5 h-3.5 text-primary" />
+                  <span>{item.technique}</span>
+                </div>
+                <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -393,23 +179,66 @@ const Gallery = () => {
           ))}
         </div>
 
-        {/* Empty State */}
-        {filteredItems.length === 0 && (
-          <div className="text-center py-16">
-            <div className="card-elegant rounded-2xl p-8 max-w-md mx-auto">
-              <h3 className="font-playfair text-2xl font-semibold mb-4 text-foreground">
-                No hay trabajos en esta categoría
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                Selecciona otra categoría o agrega un nuevo trabajo
-              </p>
-              <Button onClick={handleAddWork} className="btn-beauty">
-                <Plus className="w-4 h-4 mr-2" />
-                Agregar Trabajo
-              </Button>
-            </div>
-          </div>
-        )}
+        {/* Lightbox Modal */}
+        <Dialog open={!!activeItem} onOpenChange={(open) => !open && setActiveItem(null)}>
+          <DialogContent className="max-w-2xl p-0 overflow-hidden bg-card border-border rounded-3xl">
+            {activeItem && (
+              <div>
+                <div className="max-h-[60vh] overflow-hidden bg-black flex items-center justify-center relative">
+                  <img
+                    src={activeItem.image}
+                    alt={activeItem.title}
+                    className="w-full h-full max-h-[60vh] object-contain"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <Badge className={`${getCategoryColor(activeItem.category)} font-semibold text-xs`}>
+                      {activeItem.category}
+                    </Badge>
+                  </div>
+                </div>
+
+                <div className="p-6 sm:p-8">
+                  <DialogHeader className="text-left mb-4">
+                    <DialogTitle className="font-playfair text-2xl font-bold text-foreground">
+                      {activeItem.title}
+                    </DialogTitle>
+                    <DialogDescription className="text-primary font-medium text-sm flex items-center gap-1 mt-1">
+                      <Sparkles className="w-4 h-4" />
+                      <span>Técnica: {activeItem.technique}</span>
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {activeItem.description}
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border">
+                    <Button
+                      onClick={() => {
+                        setActiveItem(null);
+                        openWhatsAppBooking({
+                          serviceName: activeItem.matchedCronixService,
+                          source: "direct",
+                        });
+                      }}
+                      className="btn-beauty w-full flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Agendar un look como este por WhatsApp</span>
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setActiveItem(null)}
+                      className="rounded-full"
+                    >
+                      Cerrar
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   );
