@@ -47,6 +47,6 @@ La evaluación valida el conjunto completo antes del primer envío. Acepta JPEG,
 | Confianza ≥0,85 | Cantidad, cobertura sobre todos los casos, precisión observada y diferencia entre confianza media y precisión. |
 | Calibración | Diez intervalos de confianza y error de calibración esperado (ECE) ponderado por cantidad. Mide las sugerencias válidas. |
 | Latencia | p50/p95 por rango más cercano sobre todos los intentos, desde el envío hasta la validación de la respuesta. |
-| Costo | Estimación en centavos de USD por intento con consumo informado. Separa los intentos sin consumo verificable. |
+| Costo | Estimación en centavos de USD por intento con consumo informado. Aplica la tarifa de entrada a todos los tokens de entrada. Los descuentos de caché y los intentos sin consumo informado quedan fuera del cálculo. |
 
 El código de salida es `2` para entrada o configuración inválida y `1` cuando el informe contiene fallos de proveedor o respuesta. Una corrida exitosa produce métricas para decidir si el candidato es apto. La precisión y calibración dependen de la cantidad y representatividad de las etiquetas humanas.
