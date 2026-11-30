@@ -1,100 +1,107 @@
 import { Card } from "@/components/ui/card";
-import { Heart, Award, Users, Sparkles } from "lucide-react";
+import { Sparkles, ShieldCheck, HeartHandshake, Eye, Award } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/data/catalog";
 
 const About = () => {
-  const features = [
+  const pillars = [
     {
-      icon: Heart,
-      title: "Pasión por la Belleza",
-      description: "Cada tratamiento lo realizamos con amor y dedicación, cuidando cada detalle para resaltar tu belleza natural."
+      icon: Eye,
+      title: "Visagismo Personalizado",
+      description: "No aplicamos plantillas estándar. Cada diseño se calcula según la simetría de tus ojos, cejas y morfología facial.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Higiene & Bioseguridad",
+      description: "Herramientas esterilizadas bajo protocolo clínico y materiales descartables para cuidar la salud de tu piel y ojos.",
     },
     {
       icon: Award,
-      title: "Experiencia Profesional",
-      description: "Años de experiencia en el sector de la estética, con formación continua en las últimas técnicas y tendencias."
+      title: "Productos Premium",
+      description: "Adhesivos con registro de baja emisión de vapores, pestañas de seda sintética ultraligera y esmaltes de alta gama.",
     },
     {
-      icon: Users,
-      title: "Atención Personalizada",
-      description: "Cada cliente es único. Nos adaptamos a tus necesidades y preferencias para conseguir el resultado perfecto."
+      icon: HeartHandshake,
+      title: "Atención 1 a 1 Exclusiva",
+      description: "Espacio privado y relajante en Galerías de Antaño, diseñado para que disfrutes tu tiempo sin prisas ni interrupciones.",
     },
-    {
-      icon: Sparkles,
-      title: "Productos de Calidad",
-      description: "Utilizamos únicamente productos premium y materiales de la más alta calidad para garantizar resultados excepcionales."
-    }
   ];
 
   return (
-    <section id="about" className="section-padding bg-background">
+    <section id="about" className="section-padding bg-background border-t border-border/50">
       <div className="container-beauty">
-        {/* Header */}
-        <div className="text-center mb-16 slide-up">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            Sobre mí
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-8"></div>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Soy una profesional apasionada por la belleza y el bienestar. Mi misión es ayudarte a sentirte 
-            segura y radiante, realzando tu belleza natural con técnicas profesionales y un toque personal.
-          </p>
-        </div>
 
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          {/* Story */}
-          <div className="slide-up">
-            <h3 className="font-playfair text-3xl font-semibold mb-6 text-foreground">
-              Mi Historia
-            </h3>
-            <div className="space-y-4 text-muted-foreground">
-              <p className="leading-relaxed">
-                Con más de 7 años de experiencia en el mundo de la estética, he dedicado mi carrera 
-                a perfeccionar el diseño de pestañas y el cuidado de uñas.
+        {/* Main 2-Column Story */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
+
+          {/* Left Column: Visual Profile Card */}
+          <div className="lg:col-span-5 slide-up">
+            <div className="card-elegant rounded-3xl p-8 text-center relative overflow-hidden border-border/80">
+              <div className="w-48 h-48 mx-auto rounded-full p-2 bg-gradient-to-tr from-primary/30 to-accent mb-6 shadow-xl">
+                <div className="w-full h-full rounded-full overflow-hidden bg-card border-2 border-background">
+                  <img
+                    src="/lovable-uploads/007a4d32-a475-48e1-9871-4470f129c7f9.png"
+                    alt={BUSINESS_CONFIG.owner}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <h3 className="font-playfair text-2xl font-bold text-foreground mb-1">
+                Estefani
+              </h3>
+              <p className="text-primary font-medium text-sm mb-4">
+                Fundadora & Especialista Máster
               </p>
-              <p className="leading-relaxed">
-                Cada día me levanto emocionada por ayudar a mis clientas a descubrir su mejor versión. 
-                Creo firmemente que la belleza va más allá de lo superficial: es una forma de expresión, 
-                de confianza y de amor propio.
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>+7 Años Perfeccionando Miradas</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Narrative */}
+          <div className="lg:col-span-7 slide-up">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+              Detrás del Estudio
+            </div>
+            <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+              Dedicación artesanal, salud y amor por cada detalle.
+            </h2>
+            <div className="space-y-4 text-muted-foreground text-base leading-relaxed">
+              <p>
+                R.S Studio nació con un propósito claro: demostrar que los tratamientos de belleza pueden ser duraderos, espectaculares y, sobre todo, respetuosos con la salud de tus pestañas y uñas naturales.
               </p>
-              <p className="leading-relaxed">
-                Mi compromiso es brindarte una experiencia única, donde te sientas cómoda, escuchada 
-                y completamente satisfecha con los resultados. Tu sonrisa al final de cada sesión es 
-                mi mayor recompensa.
+              <p>
+                A lo largo de más de siete años de práctica continua, he perfeccionado técnicas de extensión pelo a pelo, visagismo en microblading y manicura rusa de alta precisión. Mi compromiso contigo es brindarte una asesoría honesta: nunca te recomendaré un tratamiento que no favorezca la armonía de tu rostro o la salud de tu fibra natural.
+              </p>
+              <p className="font-medium text-foreground">
+                «Tu mirada habla por ti antes de que digas una sola palabra. Mi trabajo es asegurarme de que exprese tu mejor versión.»
               </p>
             </div>
           </div>
 
-          {/* Placeholder for photo */}
-          <div className="slide-up">
-            <div className="card-elegant rounded-2xl p-8 text-center">
-              <div className="w-48 h-48 mx-auto bg-gradient-to-br from-pink-soft to-accent rounded-full mb-6 flex items-center justify-center">
-                <Sparkles className="w-20 h-20 text-primary" />
-              </div>
-              <h4 className="font-playfair text-2xl font-semibold mb-2">Tu Especialista</h4>
-              <p className="text-muted-foreground">
-                Certificada en las mejores técnicas de belleza
-              </p>
-            </div>
-          </div>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <Card key={index} className="card-elegant border-0 p-6 text-center hover:scale-105 transition-all duration-300">
-              <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center">
-                <feature.icon className="w-8 h-8 text-white" />
+        {/* Pillars Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 slide-up">
+          {pillars.map((pillar, index) => (
+            <Card
+              key={index}
+              className="card-elegant rounded-2xl p-6 text-center hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="w-14 h-14 mx-auto mb-5 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                <pillar.icon className="w-7 h-7" />
               </div>
-              <h4 className="font-semibold text-lg mb-3 text-foreground">
-                {feature.title}
+              <h4 className="font-playfair font-bold text-lg mb-2 text-foreground">
+                {pillar.title}
               </h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {feature.description}
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {pillar.description}
               </p>
             </Card>
           ))}
         </div>
+
       </div>
     </section>
   );
