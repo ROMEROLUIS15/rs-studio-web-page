@@ -1,185 +1,165 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Instagram, MessageCircle, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Instagram, MessageCircle, Mail, MapPin, Clock, ShieldAlert } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/data/catalog";
+import { openWhatsAppBooking } from "@/lib/whatsapp";
 
 const Contact = () => {
-  const contactMethods = [
-    {
-      icon: Instagram,
-      title: "Instagram",
-      description: "Síguenos para ver nuestros últimos trabajos",
-      action: "@rsstudio.ve",
-      link: "https://instagram.com/rsstudio.ve",
-      color: "from-pink-500 to-purple-600"
-    },
-    {
-      icon: MessageCircle,
-      title: "WhatsApp",
-      description: "Agenda tu cita por WhatsApp",
-      action: "+58 4247093000",
-      link: "https://wa.me/584247093000?text=Hola, me gustaría agendar una cita",
-      color: "from-green-500 to-green-600"
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      description: "Escríbenos para más información",
-      action: "rsstudio.ve@gmail.com",
-      link: "mailto:rsstudio.ve@gmail.com",
-      color: "from-blue-500 to-blue-600"
-    }
-  ];
-
-  const businessInfo = [
-    {
-      icon: MapPin,
-      title: "Dirección",
-      info: "Calle 21 con Av 3 Independencia\nC.C. Galerías de Antaño, Local 19"
-    },
-    {
-      icon: Clock,
-      title: "Horarios",
-      info: "Lun - Vie: 9:00 am - 6:00 pm\nSáb: 9:00 m- 5:00 pm\nDom: Cerrado"
-    },
-    {
-      icon: Phone,
-      title: "Teléfono",
-      info: "+58 4247093000"
-    }
-  ];
-
   return (
-    <section id="contact" className="section-padding beauty-gradient">
+    <section id="contact" className="section-padding beauty-gradient border-t border-border/50">
       <div className="container-beauty">
+
         {/* Header */}
         <div className="text-center mb-16 slide-up">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            Contáctanos
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+            Visítanos
+          </div>
+          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Ubicación & Reservas
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-8"></div>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            ¿Lista para tu próximo tratamiento? Contáctanos a través de cualquiera de nuestros canales
+          <div className="w-16 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-6 rounded-full" />
+          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+            Estamos ubicados en el corazón de Mérida. Para asegurar una atención personalizada y sin esperas, atendemos exclusivamente previa cita.
           </p>
         </div>
 
-        {/* Contact Methods */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
-          {contactMethods.map((method, index) => (
-            <Card key={index} className="card-elegant border-0 text-center group hover:scale-105 transition-all duration-300">
-              <div className="p-8">
-                {/* Icon */}
-                <div className={`w-16 h-16 mx-auto mb-6 bg-gradient-to-r ${method.color} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <method.icon className="w-8 h-8 text-white" />
-                </div>
-                
-                {/* Content */}
-                <h3 className="font-playfair text-xl font-semibold mb-3 text-foreground">
-                  {method.title}
-                </h3>
-                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                  {method.description}
-                </p>
-                <p className="font-medium text-foreground mb-6">
-                  {method.action}
-                </p>
-                
-                {/* CTA Button */}
-                <a
-                  href={method.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block"
-                >
-                  <Button className="btn-beauty">
-                    Contactar
-                  </Button>
-                </a>
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        {/* Business Info & Map */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Business Information */}
-          <div className="slide-up">
-            <h3 className="font-playfair text-3xl font-semibold mb-8 text-foreground">
-              Información del Estudio
+        {/* 3 Main Quick Contact Channels */}
+        <div className="grid md:grid-cols-3 gap-6 mb-16 slide-up">
+          {/* WhatsApp Card */}
+          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
+            <div className="w-14 h-14 mx-auto mb-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center">
+              <MessageCircle className="w-7 h-7" />
+            </div>
+            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
+              WhatsApp Directo
             </h3>
-            
-            <div className="space-y-6">
-              {businessInfo.map((info, index) => (
-                <div key={index} className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <info.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-1">{info.title}</h4>
-                    <p className="text-muted-foreground whitespace-pre-line">{info.info}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Special Note */}
-            <div className="mt-8 p-6 bg-gradient-to-r from-primary/5 to-accent/10 rounded-2xl border border-primary/10">
-              <h4 className="font-semibold text-foreground mb-2">Nota Importante</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Para garantizar la mejor atención, trabajamos únicamente con cita previa. 
-                Te recomendamos reservar con anticipación, especialmente durante fines de semana.
-              </p>
-            </div>
-          </div>
-
-          {/* Map Placeholder */}
-          <div className="slide-up">
-            <div className="card-elegant rounded-2xl p-8 h-96 flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-primary mx-auto mb-4" />
-                <h4 className="font-playfair text-xl font-semibold mb-2 text-foreground">
-                  Ubicación del Estudio
-                </h4>
-                <p className="text-muted-foreground mb-6">
-                  Mapa interactivo próximamente
-                </p>
-                <Button 
-                  onClick={() => window.open('https://maps.google.com/?q=Calle+21+con+Av+3+Independencia+CC+Galerias+de+Antaño+Local+19', '_blank')}
-                  variant="outline"
-                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                >
-                  Ver en Google Maps
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Final CTA */}
-        <div className="text-center mt-16 slide-up">
-          <div className="card-elegant rounded-2xl p-8 max-w-2xl mx-auto">
-            <h3 className="font-playfair text-3xl font-semibold mb-4 text-foreground">
-              ¿Tienes alguna pregunta?
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              No dudes en contactarnos. Estamos aquí para resolver todas tus dudas y ayudarte 
-              a elegir el tratamiento perfecto para ti.
+            <p className="text-xs text-muted-foreground mb-4">
+              Atención inmediata y consulta de fechas
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://wa.me/584247093000?text=Tengo una pregunta sobre los servicios" target="_blank" rel="noopener noreferrer">
-                <Button className="btn-beauty">
-                  <MessageCircle className="w-4 h-4 mr-2" />
-                  Preguntar por WhatsApp
-                </Button>
-              </a>
-              <a href="mailto:rsstudio.ve@gmail.com">
-                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                  <Mail className="w-4 h-4 mr-2" />
-                  Enviar Email
-                </Button>
-              </a>
+            <p className="font-semibold text-foreground text-sm mb-5">
+              +58 424 709 3000
+            </p>
+            <Button
+              onClick={() => openWhatsAppBooking({ source: "direct" })}
+              className="w-full btn-beauty text-xs py-2"
+            >
+              Abrir WhatsApp
+            </Button>
+          </Card>
+
+          {/* Instagram Card */}
+          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
+            <div className="w-14 h-14 mx-auto mb-4 bg-pink-500/10 text-pink-600 rounded-full flex items-center justify-center">
+              <Instagram className="w-7 h-7" />
+            </div>
+            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
+              Instagram Oficial
+            </h3>
+            <p className="text-xs text-muted-foreground mb-4">
+              Trabajos diarios, historias y novedades
+            </p>
+            <p className="font-semibold text-foreground text-sm mb-5">
+              {BUSINESS_CONFIG.instagram}
+            </p>
+            <a
+              href={BUSINESS_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block w-full"
+            >
+              <Button variant="outline" className="w-full rounded-full border-primary/40 text-primary text-xs py-2">
+                Seguir en Instagram
+              </Button>
+            </a>
+          </Card>
+
+          {/* Location & Hours Card */}
+          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
+            <div className="w-14 h-14 mx-auto mb-4 bg-primary/10 text-primary rounded-full flex items-center justify-center">
+              <Clock className="w-7 h-7" />
+            </div>
+            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
+              Horario de Atención
+            </h3>
+            <p className="text-xs text-muted-foreground mb-4">
+              Puntualidad en cada turno asignado
+            </p>
+            <div className="text-xs text-foreground/90 space-y-1 mb-5">
+              <p>Lun - Vie: {BUSINESS_CONFIG.hours.weekdays}</p>
+              <p>Sábados: {BUSINESS_CONFIG.hours.saturday}</p>
+              <p className="text-muted-foreground">Domingos: {BUSINESS_CONFIG.hours.sunday}</p>
+            </div>
+            <Button
+              onClick={() => openWhatsAppBooking({ source: "direct" })}
+              variant="outline"
+              className="w-full rounded-full border-border text-foreground text-xs py-2"
+            >
+              Pedir Turno
+            </Button>
+          </Card>
+        </div>
+
+        {/* Location & Map Section */}
+        <div className="grid lg:grid-cols-12 gap-8 items-stretch slide-up">
+
+          {/* Details Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div className="card-elegant rounded-3xl p-8 space-y-6 h-full flex flex-col justify-between">
+              <div>
+                <h3 className="font-playfair text-2xl font-bold text-foreground mb-4">
+                  Cómo llegar al estudio
+                </h3>
+                <div className="space-y-4 text-sm text-muted-foreground">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-foreground block">Dirección:</strong>
+                      <span>{BUSINESS_CONFIG.address}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-foreground block">Correo electrónico:</strong>
+                      <span>{BUSINESS_CONFIG.email}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Booking Notice */}
+              <div className="p-4 rounded-2xl bg-primary/5 border border-primary/15 flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  <strong className="text-foreground font-semibold">Política de Citas:</strong> Para respetar el tiempo de cada clienta, te recomendamos reservar con al menos 24 horas de antelación.
+                </p>
+              </div>
+
+              <Button
+                onClick={() => window.open("https://maps.google.com/?q=Calle+21+con+Av+3+Independencia+Merida", "_blank")}
+                variant="outline"
+                className="w-full rounded-full border-primary/40 text-primary"
+              >
+                Abrir en Google Maps
+              </Button>
             </div>
           </div>
+
+          {/* Embedded Interactive Map */}
+          <div className="lg:col-span-7">
+            <div className="card-elegant rounded-3xl overflow-hidden h-[360px] lg:h-full min-h-[360px] relative border-border/80">
+              <iframe
+                title="Ubicación R.S Studio's Mérida"
+                src="https://maps.google.com/maps?q=Calle%2021%20con%20Av%203%20Independencia%20M%C3%A9rida%20Venezuela&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+
         </div>
+
       </div>
     </section>
   );
