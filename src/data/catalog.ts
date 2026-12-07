@@ -12,6 +12,11 @@ export interface ServiceItem {
   isPopular?: boolean;
 }
 
+export type InquiryService = Pick<ServiceItem, "id" | "name" | "category" | "description"> & {
+  cronixName?: never;
+};
+export type CatalogItem = ServiceItem | InquiryService;
+
 export const BUSINESS_CONFIG = {
   name: "R.S Studio's",
   slug: "#rsstudio",
@@ -28,11 +33,11 @@ export const BUSINESS_CONFIG = {
   instagramUrl: "https://instagram.com/rsstudio.ve",
 };
 
-export const SERVICES_CATALOG: ServiceItem[] = [
+export const SERVICES_CATALOG: CatalogItem[] = [
   // --- PESTAÑAS ---
   {
     id: "pestanas-clasicas",
-    name: "Extensiones Clásicas (Efecto Rímel)",
+    name: "Extensiones Clásicas",
     category: "pestanas",
     cronixName: "Extensiones Clásicas",
     description: "Técnica pelo a pelo para un look natural, elegante y con definición diaria sin dañar tu pestaña natural.",
@@ -67,21 +72,10 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     isPopular: true,
   },
   {
-    id: "pestanas-hibridas",
-    name: "Extensiones Híbridas",
+    id: "pestanas-efecto-rimel",
+    name: "Extensiones de Pestañas Efecto Rímel",
     category: "pestanas",
-    cronixName: "Extensiones Híbridas",
-    description: "La combinación perfecta entre técnica clásica y volumen ruso para una mirada con textura y dimensión.",
-    basePriceUSD: 25,
-    durationMin: 105,
-    features: [
-      "Mezcla de técnica clásica y volumen",
-      "Efecto texturizado y fresco",
-      "Ideal para pestañas con huequitos",
-      "Versatilidad día y noche",
-    ],
-    image: "/pestañas.jpeg",
-    tags: ["hibrido", "textura", "medio volumen", "elegante", "wispy"],
+    description: "Extensiones con un acabado marcado que imita la definición de la máscara de pestañas.",
   },
   {
     id: "pestanas-lifting",
@@ -104,25 +98,25 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   // --- CEJAS ---
   {
     id: "cejas-microblading",
-    name: "Microblading Pelo a Pelo",
+    name: "Microblading",
     category: "cejas",
     cronixName: "Microblading",
-    description: "Micropigmentación semipermanente pelo a pelo para reconstruir, definir y rellenar cejas con acabado hiperrealista.",
+    description: "Micropigmentación semipermanente para reconstruir, definir y rellenar cejas con acabado hiperrealista.",
     basePriceUSD: 60,
     durationMin: 150,
     features: [
       "Diseño previo con visagismo facial",
-      "Técnica pelo a pelo hiperrealista",
+      "Acabado de cejas hiperrealista",
       "Pigmentos orgánicos certificados",
       "Duración de 12 a 18 meses",
     ],
-    image: "/pestañas 2.jpeg",
+    image: "/cejas 1.jpeg",
     tags: ["microblading", "cejas", "semipermanente", "definicion", "reconstruccion"],
     isPopular: true,
   },
   {
     id: "cejas-laminado",
-    name: "Laminado de Cejas + Visagismo y Tinte",
+    name: "Lamí Brows",
     category: "cejas",
     cronixName: "Laminado de Cejas",
     description: "Alisado y fijación del vello rebelde para lograr un efecto peinado, tupido, ordenado y en tendencia.",
@@ -134,8 +128,20 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Tinte de sombreado temporal",
       "Duración de 4 a 6 semanas",
     ],
-    image: "/pestañas 3.jpeg",
+    image: "/cejas 2.jpeg",
     tags: ["laminado", "cejas organicas", "tendencia", "peinado", "tinte"],
+  },
+  {
+    id: "cejas-henna-brows",
+    name: "Henna Brows",
+    category: "cejas",
+    description: "Sombreado de cejas con henna para darles mayor definición.",
+  },
+  {
+    id: "cejas-depilacion-sombreado-henna",
+    name: "Depilación y sombreado con henna",
+    category: "cejas",
+    description: "Combina depilación para definir el contorno con sombreado de cejas con henna.",
   },
 
   // --- UÑAS ---
@@ -194,7 +200,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   },
 ];
 
-export const getServiceById = (id: string): ServiceItem | undefined => {
+export const getServiceById = (id: string): CatalogItem | undefined => {
   return SERVICES_CATALOG.find((s) => s.id === id);
 };
 

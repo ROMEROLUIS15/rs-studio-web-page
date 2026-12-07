@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Sparkles, MessageCircle, Menu, X } from "lucide-react";
 import { openWhatsAppBooking } from "@/lib/whatsapp";
@@ -7,8 +8,16 @@ interface NavbarProps {
   onOpenStyleAdvisor: () => void;
 }
 
+const NAV_LINKS = [
+  { id: "services", label: "Servicios" },
+  { id: "about", label: "Estefani" },
+  { id: "gallery", label: "Galería" },
+  { id: "contact", label: "Ubicación" },
+] as const;
+
 const Navbar = ({ onOpenStyleAdvisor }: NavbarProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
@@ -19,152 +28,154 @@ const Navbar = ({ onOpenStyleAdvisor }: NavbarProps) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md border-b border-border/60 transition-all">
-      <div className="container-beauty px-6 lg:px-10 h-20 flex items-center justify-between">
-        {/* Brand */}
-        <div
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="cursor-pointer flex items-center gap-3"
-        >
-          <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/40 shadow-sm">
-            <img
-              src="/lovable-uploads/007a4d32-a475-48e1-9871-4470f129c7f9.png"
-              alt="R.S Studio's"
-              className="w-full h-full object-cover"
-            />
+    <header className="sticky top-0 z-40 w-full px-4 sm:px-6 pt-3 pb-1 pointer-events-none">
+      <div className="max-w-6xl mx-auto pointer-events-auto">
+        <div className="h-14 sm:h-16 px-4 sm:px-5 rounded-full bg-[#120D09]/85 backdrop-blur-xl border border-white/15 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between text-white">
+          {/* Brand */}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-2.5 text-left group focus:outline-none"
+          >
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-gold/50 bg-white shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <img
+                src="/lovable-uploads/007a4d32-a475-48e1-9871-4470f129c7f9.png"
+                alt="R.S Studio's"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="leading-none">
+              <span className="font-display font-semibold text-base sm:text-lg tracking-tight text-white block">
+                R.S Studio&apos;s
+              </span>
+              <span className="text-[10px] text-gold font-medium tracking-wide block mt-0.5">
+                Mérida · Estética de Mirada
+              </span>
+            </div>
+          </button>
+
+          {/* Desktop Nav Links with Motion Pill */}
+          <nav
+            className="hidden md:flex items-center gap-1"
+            aria-label="Navegación principal"
+            onMouseLeave={() => setHoveredNav(null)}
+          >
+            {NAV_LINKS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onMouseEnter={() => setHoveredNav(item.id)}
+                onClick={() => scrollTo(item.id)}
+                className="relative px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-colors rounded-full"
+              >
+                {hoveredNav === item.id && (
+                  <motion.span
+                    layoutId="nav-hover-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-white/10 -z-10"
+                  />
+                )}
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="hidden sm:flex items-center gap-2">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={onOpenStyleAdvisor}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-white/90 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 inline-flex items-center gap-1.5 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-gold" />
+              <span>Encontrá tu estilo</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => openWhatsAppBooking({ source: "direct" })}
+              className="px-4 py-1.5 rounded-full text-xs font-semibold bg-gold hover:bg-[#D7B986] text-[#0E0A07] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Agendar</span>
+            </motion.button>
           </div>
-          <div>
-            <span className="font-playfair text-xl md:text-2xl font-bold tracking-tight text-foreground block">
-              R.S Studio's
-            </span>
-            <span className="text-[11px] uppercase tracking-widest text-primary font-medium block -mt-1">
-              Pestañas & Uñas
-            </span>
-          </div>
-        </div>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8">
-          <button
-            onClick={() => scrollTo("services")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Servicios
-          </button>
-          <button
-            onClick={() => scrollTo("gallery")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Galería
-          </button>
-          <button
-            onClick={() => scrollTo("about")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Sobre Mí
-          </button>
-          <button
-            onClick={() => scrollTo("contact")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Ubicación
-          </button>
-        </nav>
-
-        {/* Actions */}
-        <div className="hidden sm:flex items-center gap-3">
-          <Button
-            onClick={onOpenStyleAdvisor}
-            variant="outline"
-            className="rounded-full border-primary/40 hover:bg-primary/10 text-primary gap-2 text-sm px-4"
-          >
-            <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-            <span>Encontrá tu estilo</span>
-          </Button>
-          <Button
-            onClick={() => openWhatsAppBooking({ source: "direct" })}
-            className="btn-beauty text-sm px-5 py-2.5 flex items-center gap-2"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Agendar Cita</span>
-          </Button>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <div className="flex sm:hidden items-center gap-2">
-          <Button
-            onClick={onOpenStyleAdvisor}
-            size="sm"
-            variant="ghost"
-            className="text-primary p-2"
-            title="Asesor de Estilo"
-          >
-            <Sparkles className="w-5 h-5 text-primary" />
-          </Button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-foreground focus:outline-none"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown */}
-      {mobileMenuOpen && (
-        <div className="sm:hidden border-b border-border bg-background/95 backdrop-blur-lg px-6 py-6 space-y-4 animate-in slide-in-from-top-4">
-          <div className="flex flex-col space-y-3">
+          {/* Mobile Controls */}
+          <div className="flex sm:hidden items-center gap-1.5">
             <button
-              onClick={() => scrollTo("services")}
-              className="text-left py-2 font-medium text-foreground hover:text-primary transition-colors"
-            >
-              Servicios & Precios
-            </button>
-            <button
-              onClick={() => scrollTo("gallery")}
-              className="text-left py-2 font-medium text-foreground hover:text-primary transition-colors"
-            >
-              Galería de Trabajos
-            </button>
-            <button
-              onClick={() => scrollTo("about")}
-              className="text-left py-2 font-medium text-foreground hover:text-primary transition-colors"
-            >
-              Sobre Estefani
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="text-left py-2 font-medium text-foreground hover:text-primary transition-colors"
-            >
-              Contacto & Horarios
-            </button>
-          </div>
-          <div className="pt-4 border-t border-border flex flex-col gap-3">
-            <Button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenStyleAdvisor();
-              }}
-              variant="outline"
-              className="w-full rounded-full border-primary/50 text-primary gap-2 justify-center"
+              type="button"
+              onClick={onOpenStyleAdvisor}
+              className="p-2 rounded-full bg-white/10 text-gold"
+              title="Encontrá tu estilo"
+              aria-label="Encontrá tu estilo"
             >
               <Sparkles className="w-4 h-4" />
-              <span>Encontrá tu estilo con IA</span>
-            </Button>
-            <Button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openWhatsAppBooking({ source: "direct" });
-              }}
-              className="w-full btn-beauty gap-2 justify-center"
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="p-2 rounded-full text-white hover:bg-white/10 transition-colors"
+              aria-label="Abrir menú"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Agendar por WhatsApp</span>
-            </Button>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Mobile Glass Dropdown */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="sm:hidden mt-2 rounded-3xl bg-[#120D09]/95 backdrop-blur-xl border border-white/15 p-5 space-y-3 text-white shadow-2xl"
+            >
+              <div className="flex flex-col divide-y divide-white/10">
+                {NAV_LINKS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollTo(item.id)}
+                    className="text-left py-3 text-sm font-medium text-white/85 hover:text-gold transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <div className="pt-2 flex flex-col gap-2.5">
+                <Button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenStyleAdvisor();
+                  }}
+                  variant="outline"
+                  className="w-full rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 gap-2 justify-center"
+                >
+                  <Sparkles className="w-4 h-4 text-gold" />
+                  <span>Encontrá tu estilo</span>
+                </Button>
+                <Button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openWhatsAppBooking({ source: "direct" });
+                  }}
+                  className="w-full btn-beauty gap-2 justify-center"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Agendar por WhatsApp</span>
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 };

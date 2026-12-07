@@ -2,9 +2,7 @@ import { execFileSync } from "node:child_process";
 
 const agentGuide = "AGENTS.md";
 const requiredTargets = [
-  "TASKS.md",
   "docs/engineering-standards.md",
-  "docs/ai-engineering.md",
   "docs/validation-harness.md",
 ];
 const sample = ".env.example";
@@ -30,7 +28,7 @@ function checkIndex() {
       path.split("/").some((component) => /^\.env(?:\.|$)/i.test(component))
       && !(path === sample && isRegularFile)
     ) {
-      return "Se detectaron archivos de entorno privados en el índice. Conserva solo .env.example en la raíz.";
+      return "Se detectaron archivos de entorno privados en el índice. Conserva solo .env.example en la raíz si aplica.";
     }
     if (isRegularFile) stagedFiles.set(path, oid);
   }

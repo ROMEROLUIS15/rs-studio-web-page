@@ -1,6 +1,8 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './index.css'
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/plus-jakarta-sans";
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
 
 const root = document.getElementById("root");
 if (!root) {

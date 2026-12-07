@@ -1,165 +1,167 @@
-import { Card } from "@/components/ui/card";
+import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { Instagram, MessageCircle, Mail, MapPin, Clock, ShieldAlert } from "lucide-react";
+import { Instagram, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/data/catalog";
 import { openWhatsAppBooking } from "@/lib/whatsapp";
 
 const Contact = () => {
   return (
-    <section id="contact" className="section-padding beauty-gradient border-t border-border/50">
+    <section id="contact" className="section-padding scroll-mt-20 bg-[#F8F6F2] text-[#120E0B] border-b border-border">
       <div className="container-beauty">
-
-        {/* Header */}
-        <div className="text-center mb-16 slide-up">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
-            Visítanos
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-border mb-10"
+        >
+          <div className="space-y-3 max-w-xl">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-primary-dark">
+              <span className="w-5 h-px bg-primary-dark" />
+              Ubicación y reservas
+            </span>
+            <h2 className="font-display font-semibold text-4xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-[#120E0B]">
+              Encuéntranos en el centro de Mérida.
+            </h2>
           </div>
-          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Ubicación & Reservas
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-primary to-primary-dark mx-auto mb-6 rounded-full" />
-          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-            Estamos ubicados en el corazón de Mérida. Para asegurar una atención personalizada y sin esperas, atendemos exclusivamente previa cita.
-          </p>
-        </div>
 
-        {/* 3 Main Quick Contact Channels */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16 slide-up">
-          {/* WhatsApp Card */}
-          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
-            <div className="w-14 h-14 mx-auto mb-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center">
-              <MessageCircle className="w-7 h-7" />
+          <p className="text-sm sm:text-base text-[#595049] max-w-md leading-relaxed">
+            Atención exclusivamente previa cita para dedicarte la cabina sin interrupciones ni esperas.
+          </p>
+        </motion.div>
+
+        {/* Tarjetas modernas de contacto */}
+        <div className="grid md:grid-cols-3 gap-5 mb-10">
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            className="p-6 rounded-3xl bg-white border border-border flex flex-col justify-between gap-5 shadow-sm"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-2xl bg-obsidian text-gold flex items-center justify-center">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium text-[#6E635B] block pt-1">
+                WhatsApp · Cronix
+              </span>
+              <h3 className="font-display font-semibold text-2xl text-[#120E0B] tabular-nums">
+                +58 424 709 3000
+              </h3>
+              <p className="text-xs text-[#595049] leading-relaxed">
+                Disponibilidad y confirmación inmediata de cita.
+              </p>
             </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
-              WhatsApp Directo
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Atención inmediata y consulta de fechas
-            </p>
-            <p className="font-semibold text-foreground text-sm mb-5">
-              +58 424 709 3000
-            </p>
             <Button
+              type="button"
               onClick={() => openWhatsAppBooking({ source: "direct" })}
-              className="w-full btn-beauty text-xs py-2"
+              className="btn-beauty w-fit h-10 px-6 text-xs"
             >
               Abrir WhatsApp
             </Button>
-          </Card>
+          </motion.div>
 
-          {/* Instagram Card */}
-          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
-            <div className="w-14 h-14 mx-auto mb-4 bg-pink-500/10 text-pink-600 rounded-full flex items-center justify-center">
-              <Instagram className="w-7 h-7" />
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            className="p-6 rounded-3xl bg-white border border-border flex flex-col justify-between gap-5 shadow-sm"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-2xl bg-obsidian text-gold flex items-center justify-center">
+                <Clock className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium text-[#6E635B] block pt-1">
+                Horario de cabina
+              </span>
+              <h3 className="font-display font-semibold text-2xl text-[#120E0B]">
+                Lunes a Sábado
+              </h3>
+              <div className="text-xs text-[#595049] space-y-1 tabular-nums">
+                <p>Lun – Vie: {BUSINESS_CONFIG.hours.weekdays}</p>
+                <p>Sábados: {BUSINESS_CONFIG.hours.saturday}</p>
+                <p>Domingos: {BUSINESS_CONFIG.hours.sunday}</p>
+              </div>
             </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
-              Instagram Oficial
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Trabajos diarios, historias y novedades
+            <p className="text-xs font-medium text-[#120E0B]">
+              Reserva con 24h de antelación.
             </p>
-            <p className="font-semibold text-foreground text-sm mb-5">
-              {BUSINESS_CONFIG.instagram}
-            </p>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            className="p-6 rounded-3xl bg-white border border-border flex flex-col justify-between gap-5 shadow-sm"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-2xl bg-obsidian text-gold flex items-center justify-center">
+                <Instagram className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium text-[#6E635B] block pt-1">
+                Instagram oficial
+              </span>
+              <h3 className="font-display font-semibold text-2xl text-[#120E0B]">
+                {BUSINESS_CONFIG.instagram}
+              </h3>
+              <p className="text-xs text-[#595049] leading-relaxed">
+                Trabajos recién realizados e historias diarias de estudio.
+              </p>
+            </div>
             <a
               href={BUSINESS_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block w-full"
+              className="inline-flex w-fit"
             >
-              <Button variant="outline" className="w-full rounded-full border-primary/40 text-primary text-xs py-2">
+              <Button variant="outline" className="rounded-full border-[#120E0B]/25 hover:border-[#120E0B] text-[#120E0B] h-10 px-6 text-xs">
                 Seguir en Instagram
               </Button>
             </a>
-          </Card>
-
-          {/* Location & Hours Card */}
-          <Card className="card-elegant rounded-2xl p-7 text-center hover:-translate-y-1 transition-all">
-            <div className="w-14 h-14 mx-auto mb-4 bg-primary/10 text-primary rounded-full flex items-center justify-center">
-              <Clock className="w-7 h-7" />
-            </div>
-            <h3 className="font-playfair text-xl font-bold text-foreground mb-1">
-              Horario de Atención
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Puntualidad en cada turno asignado
-            </p>
-            <div className="text-xs text-foreground/90 space-y-1 mb-5">
-              <p>Lun - Vie: {BUSINESS_CONFIG.hours.weekdays}</p>
-              <p>Sábados: {BUSINESS_CONFIG.hours.saturday}</p>
-              <p className="text-muted-foreground">Domingos: {BUSINESS_CONFIG.hours.sunday}</p>
-            </div>
-            <Button
-              onClick={() => openWhatsAppBooking({ source: "direct" })}
-              variant="outline"
-              className="w-full rounded-full border-border text-foreground text-xs py-2"
-            >
-              Pedir Turno
-            </Button>
-          </Card>
+          </motion.div>
         </div>
 
-        {/* Location & Map Section */}
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch slide-up">
-
-          {/* Details Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div className="card-elegant rounded-3xl p-8 space-y-6 h-full flex flex-col justify-between">
-              <div>
-                <h3 className="font-playfair text-2xl font-bold text-foreground mb-4">
-                  Cómo llegar al estudio
-                </h3>
-                <div className="space-y-4 text-sm text-muted-foreground">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-foreground block">Dirección:</strong>
-                      <span>{BUSINESS_CONFIG.address}</span>
-                    </div>
+        {/* Dirección + Mapa */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-obsidian text-white flex flex-col justify-between gap-6 shadow-xl">
+            <div className="space-y-5">
+              <h3 className="font-display font-semibold text-3xl text-white">
+                Cómo llegar al estudio
+              </h3>
+              <div className="space-y-4 text-sm text-white/75">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-gold shrink-0 mt-1" />
+                  <div>
+                    <span className="font-semibold text-white block">Dirección</span>
+                    <span>{BUSINESS_CONFIG.address}</span>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-foreground block">Correo electrónico:</strong>
-                      <span>{BUSINESS_CONFIG.email}</span>
-                    </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-gold shrink-0 mt-1" />
+                  <div>
+                    <span className="font-semibold text-white block">Correo</span>
+                    <span>{BUSINESS_CONFIG.email}</span>
                   </div>
                 </div>
               </div>
-
-              {/* Booking Notice */}
-              <div className="p-4 rounded-2xl bg-primary/5 border border-primary/15 flex items-start gap-3">
-                <ShieldAlert className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  <strong className="text-foreground font-semibold">Política de Citas:</strong> Para respetar el tiempo de cada clienta, te recomendamos reservar con al menos 24 horas de antelación.
-                </p>
-              </div>
-
-              <Button
-                onClick={() => window.open("https://maps.google.com/?q=Calle+21+con+Av+3+Independencia+Merida", "_blank")}
-                variant="outline"
-                className="w-full rounded-full border-primary/40 text-primary"
-              >
-                Abrir en Google Maps
-              </Button>
             </div>
+
+            <Button
+              type="button"
+              onClick={() => window.open("https://maps.google.com/?q=Calle+21+con+Av+3+Independencia+Merida", "_blank")}
+              className="btn-beauty w-full"
+            >
+              Abrir en Google Maps
+            </Button>
           </div>
 
-          {/* Embedded Interactive Map */}
-          <div className="lg:col-span-7">
-            <div className="card-elegant rounded-3xl overflow-hidden h-[360px] lg:h-full min-h-[360px] relative border-border/80">
-              <iframe
-                title="Ubicación R.S Studio's Mérida"
-                src="https://maps.google.com/maps?q=Calle%2021%20con%20Av%203%20Independencia%20M%C3%A9rida%20Venezuela&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden min-h-[340px] lg:min-h-[380px] border border-border bg-white shadow-sm">
+            <iframe
+              title="Ubicación R.S Studio's Mérida"
+              src="https://maps.google.com/maps?q=Calle%2021%20con%20Av%203%20Independencia%20M%C3%A9rida%20Venezuela&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-full border-0 min-h-[340px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
-
         </div>
-
       </div>
     </section>
   );

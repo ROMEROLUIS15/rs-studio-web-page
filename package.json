@@ -10,13 +10,14 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tests/e2e/tsconfig.json",
     "test": "node --test tests/frontend/style-advisor.test.mjs tests/harness/context.test.mjs tests/harness/pre-push.test.mjs",
-    "test:contract": "node --test tests/harness/web-api.test.mjs",
     "test:e2e": "playwright test",
     "verify": "bash scripts/verify.sh",
     "hooks:install": "bash scripts/install-hooks.sh",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
@@ -53,6 +54,7 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.462.0",
+    "motion": "^14.14.0",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",

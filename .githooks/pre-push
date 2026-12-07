@@ -60,7 +60,6 @@ for commit in "${revisions[@]}"; do
       git -C "$snapshot" checkout --quiet --detach "$commit" &&
       cd "$snapshot" &&
       npm ci --prefer-offline --no-audit --no-fund &&
-      uv sync --project backend --locked &&
       npm run verify
   ); then
     printf 'Falló la verificación del commit %s.\n' "$commit" >&2

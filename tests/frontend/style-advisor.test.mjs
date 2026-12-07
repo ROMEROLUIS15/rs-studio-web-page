@@ -1,79 +1,42 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { analyzeStyle } from "../../src/lib/style-advisor.ts";
+import { getGuidedSuggestions, GUIDED_STYLE_CATEGORIES } from "../../src/lib/style-selector.ts";
+import { buildWhatsAppBookingUrl } from "../../src/lib/whatsapp.ts";
 
-const request = { imageBase64: "data:image/png;base64,AAAA", userGoal: "natural" };
-const key = randomUUID();
-const result = {
-  mode: "demo",
-  status: "success",
-  confidence: 0.89,
-  detectedStyle: "Efecto natural",
-  category: "pestanas",
-  recommendedService: {
-    id: "pestanas-clasicas",
-    name: "Extensiones clásicas",
-    category: "pestanas",
-    cronixName: "Extensiones Clásicas",
-    description: "Efecto natural",
-    basePriceUsd: 20,
-    durationMin: 60,
-    features: ["Efecto natural"],
-    image: "/pestañas.jpeg",
-    tags: ["natural"],
-  },
-  alternativeServices: [],
-  reasoning: "Selección por objetivo",
-  prepTips: "",
-  referenceId: "ref-demo",
-  matchedGalleryImages: [{ url: "/pestañas.jpeg", title: "Trabajo del salón" }],
-};
-
-test("el reintento envía el mismo cuerpo y clave al endpoint local", async (t) => {
-  const calls = [];
-  t.mock.method(globalThis, "fetch", async (url, options) => {
-    const headers = new Headers(options.headers);
-    calls.push({
-      url,
-      method: options.method,
-      key: headers.get("Idempotency-Key"),
-      body: JSON.parse(options.body),
-      redirect: options.redirect,
-    });
-    if (calls.length === 1) return new Response(null, { status: 503 });
-    if (calls.length === 2) return new Response(null, { status: 409, headers: { "Retry-After": "1" } });
-    return Response.json(result);
-  });
-
-  await assert.rejects(analyzeStyle(request, key));
-  await assert.rejects(analyzeStyle(request, key), /sigue en curso/);
-  assert.deepEqual(await analyzeStyle(request, key), result);
-  const expected = { url: "/api/analyze-style", method: "POST", key, body: request, redirect: "error" };
-  assert.deepEqual(calls, [expected, expected, expected]);
+test("cada acabado guiado resuelve al menos un servicio de la categoría elegida", () => {
+  for (const [category, config] of Object.entries(GUIDED_STYLE_CATEGORIES)) {
+    for (const finish of config.finishes) {
+      const suggestions = getGuidedSuggestions(category, finish.id);
+      assert.ok(suggestions.length >= 1, `Faltan sugerencias para ${category}/${finish.id}`);
+      for (const service of suggestions) {
+        assert.equal(service.category, category);
+      }
+    }
+  }
 });
 
-test("rechaza resultados sin modo explícito o con precio inválido en opciones", async (t) => {
-  const valid = Response.json(result);
-  const withoutMode = structuredClone(result);
-  delete withoutMode.mode;
-  const invalidPrice = {
-    ...result,
-    alternativeServices: [{ ...result.recommendedService, basePriceUsd: "20" }],
-  };
-  const responses = [Response.json(withoutMode), Response.json(invalidPrice), valid];
-  t.mock.method(globalThis, "fetch", async () => responses.shift());
+test("distingue servicios agendables en Cronix de servicios de consulta", () => {
+  const [rimel] = getGuidedSuggestions("pestanas", "rimel");
+  assert.equal(rimel.id, "pestanas-efecto-rimel");
+  assert.equal(rimel.cronixName, undefined);
 
-  await assert.rejects(analyzeStyle(request, key));
-  await assert.rejects(analyzeStyle(request, key));
-  assert.deepEqual(await analyzeStyle(request, key), result);
+  const [laminado] = getGuidedSuggestions("cejas", "peinado");
+  assert.equal(laminado.id, "cejas-laminado");
+  assert.equal(laminado.cronixName, "Laminado de Cejas");
 });
 
-test("rechaza imágenes externas en una respuesta del asesor", async (t) => {
-  t.mock.method(globalThis, "fetch", async () => Response.json({
-    ...result,
-    matchedGalleryImages: [{ url: "//example.invalid/image.png", title: "Imagen externa" }],
-  }));
+test("construye enlaces canónicos de WhatsApp con #rsstudio según el origen", () => {
+  const direct = new URL(buildWhatsAppBookingUrl({ source: "direct" }));
+  assert.equal(direct.origin, "https://wa.me");
+  assert.equal(direct.pathname, "/584247093000");
+  assert.match(direct.searchParams.get("text") ?? "", /#rsstudio/);
 
-  await assert.rejects(analyzeStyle(request, key));
+  const booking = new URL(buildWhatsAppBookingUrl({ serviceName: "Laminado de Cejas" }));
+  assert.match(booking.searchParams.get("text") ?? "", /agendar una cita para: \*Laminado de Cejas\*/);
+
+  const inquiry = new URL(
+    buildWhatsAppBookingUrl({ serviceName: "Henna Brows", source: "service_inquiry" }),
+  );
+  assert.match(inquiry.searchParams.get("text") ?? "", /precio y duración de \*Henna Brows\*/);
+  assert.doesNotMatch(inquiry.searchParams.get("text") ?? "", /agendar/);
 });
