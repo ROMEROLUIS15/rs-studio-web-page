@@ -33,11 +33,9 @@ function fixture(t, objectFormat = "sha1") {
   mkdirSync(join(repo, "scripts"));
   copyFileSync(join(root, "scripts/scan-secrets.sh"), join(repo, "scripts/scan-secrets.sh"));
   writeFileSync(join(repo, ".gitattributes"), "marker export-ignore\n");
-  mkdirSync(join(repo, "backend"));
   const record = (marker) => {
     writeFileSync(join(repo, "marker"), marker);
     writeFileSync(join(repo, "package-lock.json"), marker);
-    writeFileSync(join(repo, "backend/uv.lock"), marker);
     git("add", ".");
     git("-c", "core.hooksPath=/dev/null", "commit", "--quiet", "-m", `fixture ${marker}`);
     return git("rev-parse", "HEAD");
@@ -47,7 +45,6 @@ function fixture(t, objectFormat = "sha1") {
   writeFileSync(join(repo, ".env"), "fixture=dirty\n");
   writeFileSync(join(repo, "marker"), "dirty");
   writeFileSync(join(repo, "package-lock.json"), "dirty");
-  writeFileSync(join(repo, "backend/uv.lock"), "dirty");
 
   const executable = (name, body) => {
     const path = join(bin, name);
@@ -63,12 +60,6 @@ function fixture(t, objectFormat = "sha1") {
     '  run) test "$2" = verify; test "$(cat marker)" = good ;;',
     '  *) exit 9 ;;',
     'esac',
-  ].join("\n"));
-  executable("uv", [
-    'printf "uv|%s|%s|%s\\n" "$*" "$(git rev-parse HEAD)" "$(cat marker)" >> "$RS_FIXTURE_TRACE"',
-    'test ! -e .env',
-    'test "$(cat backend/uv.lock)" = "$(cat marker)"',
-    'exit "${RS_UV_EXIT:-0}"',
   ].join("\n"));
   const run = (input, overrides = {}) => {
     const before = git("status", "--porcelain");
@@ -112,7 +103,6 @@ test("verifica el commit enviado una vez aunque el árbol local esté sucio y se
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.trace, /scan\|.*--redact=100/);
   assert.match(result.trace, new RegExp(`npm\\|ci --prefer-offline --no-audit --no-fund\\|${good}\\|good`));
-  assert.match(result.trace, new RegExp(`uv\\|sync --project backend --locked\\|${good}\\|good`));
   assert.deepEqual(result.trace.match(/npm\|run verify\|.*/g), [`npm|run verify|${good}|good`]);
 });
 
@@ -129,7 +119,7 @@ test("bloquea un commit inválido después de comprobar cada commit previo en su
 
 test("bloquea al fallar escaneo o instalación y señala el commit correspondiente", (t) => {
   const { good, run } = fixture(t);
-  for (const fail of ["RS_SCAN_EXIT", "RS_NPM_EXIT", "RS_UV_EXIT"]) {
+  for (const fail of ["RS_SCAN_EXIT", "RS_NPM_EXIT"]) {
     const result = run(ref("good", good), { [fail]: "19" });
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, new RegExp(good));

@@ -1,8 +1,8 @@
-import { BUSINESS_CONFIG } from "@/data/catalog";
+import { BUSINESS_CONFIG } from "../data/catalog.ts";
 
 interface WhatsAppHandoffOptions {
   serviceName?: string;
-  source?: "direct" | "style_advisor";
+  source?: "direct" | "style_advisor" | "service_inquiry";
   referenceId?: string;
   notes?: string;
 }
@@ -25,6 +25,8 @@ export function buildWhatsAppBookingUrl(options?: WhatsAppHandoffOptions): strin
       message += ` (Ref: #${options.referenceId})`;
     }
     message += `. ¿Qué disponibilidad de horarios tienen esta semana?`;
+  } else if (options?.source === "service_inquiry" && options.serviceName) {
+    message = `¡Hola ${BUSINESS_CONFIG.name}! ${slug} Quisiera consultar el precio y duración de *${options.serviceName}*.`;
   } else if (options?.serviceName) {
     message = `¡Hola ${BUSINESS_CONFIG.name}! ${slug} Me gustaría agendar una cita para: *${options.serviceName}*. ¿Qué fechas tienen disponibles?`;
   } else {

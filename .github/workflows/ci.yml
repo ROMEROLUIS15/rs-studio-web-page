@@ -38,21 +38,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24.22.2"
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: "0.13.7"
-          enable-cache: false
       - name: Audit npm lockfile
         run: npm audit --package-lock-only --audit-level=high
-      - name: Audit Python lockfile
-        run: uv audit --project backend --locked --python-version 3.12
 
   verify:
     needs: [secrets, dependencies]
     runs-on: ubuntu-24.04
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
-      UV_PYTHON: "3.12"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,25 +51,19 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24.22.2"
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: "0.13.7"
-          enable-cache: false
       - name: Install locked dependencies
-        run: |
-          npm ci
-          uv sync --project backend --locked
+        run: npm ci
       - name: Install Chromium for mobile verification
         run: npm exec -- playwright install --with-deps --only-shell chromium
       - name: Run shared verification
         run: npm run verify -- --ci-dist
-      - name: Package verified source and build
+      - name: Package verified build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           build_time="$(git show -s --format=%ct "$GITHUB_SHA")"
           mkdir -p "$RUNNER_TEMP/release"
           LC_ALL=C tar --sort=name --mtime="@$build_time" --owner=0 --group=0 --numeric-owner \
-            --exclude=__pycache__ -cf - dist vercel.json backend/app backend/pyproject.toml backend/uv.lock \
+            -cf - dist vercel.json \
             | gzip -n > "$RUNNER_TEMP/release/rs-studio.tar.gz"
           cd "$RUNNER_TEMP/release"
           printf '%s\n' "$GITHUB_SHA" > REVISION

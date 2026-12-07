@@ -8,9 +8,7 @@ import { test } from "node:test";
 
 const command = fileURLToPath(new URL("../../scripts/check-context.mjs", import.meta.url));
 const documents = [
-  "TASKS.md",
   "docs/engineering-standards.md",
-  "docs/ai-engineering.md",
   "docs/validation-harness.md",
 ];
 const navigation = documents.map((path) => `[Guía](${path})`).join("\n");
